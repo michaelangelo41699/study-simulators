@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEM 1109 Lab Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-week practical. IDEA: a lab notebook page. PICTURE: drawn glassware you have to name.
+   COLOUR+TYPE: graph-paper white, ballpoint blue ink, red-pen corrections; Plex Serif titles, Plex Sans body.
+   LAYOUT: header, tab row, one panel at a time; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#0f1720);--grid:light-dark(#e3ebf3,#1a2532);--ink:light-dark(#17222e,#e4ebf2);--blue:light-dark(#1f4fa3,#8ab4ff);--red:light-dark(#c8382f,#ff8a80);--soft:light-dark(#eef3fa,#172231);--mut:light-dark(#5a6878,#9aa8b8);--ok:light-dark(#1d7a46,#6fd39a);--liq:light-dark(#bcd6f7,#2b4a75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 8px}
+header h1{font-size:clamp(30px,5vw,46px);color:var(--blue)}
+header p{margin:0;color:var(--mut);max-width:65ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--blue);margin-top:14px}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+nav button{flex:none;min-height:44px;padding:0 14px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);border-radius:8px;font-weight:600}
+nav button[aria-selected=true]{background:var(--blue);color:var(--bg)}
+section.panel{display:none;padding-block:24px 60px}section.panel.on{display:block}
+.card{background:var(--bg);border:1.5px solid var(--grid);border-radius:12px;padding:18px;margin-bottom:16px}
+.note{border-left:4px solid var(--red);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.note b{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--grid);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--blue)}
+.scroll{overflow-x:auto}
+code,.f{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--blue);font-weight:600}.stack td:empty{display:none}}
+</style>
+<header class="wrap">
+  <p style="margin:0 0 6px"><a href="../" style="color:var(--blue);font-weight:600">← All study simulators</a></p>
+  <h1>CHEM 1109 lab exam</h1>
+  <p>Up to 10 questions, 48 points. Naming glassware, reading graphs, five experiments, and both conceptual and calculation questions. Built from the course lab handouts.</p>
+</header>
+<nav class="wrap" aria-label="Sections"><div class="scroll" role="tablist" id="tabs"></div></nav>
+
+<style>
+.drill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{display:grid;place-items:center;min-height:300px;background:var(--soft);border-radius:12px;color:var(--ink)}
+.stage svg{width:min(240px,70%);height:auto}
+.opts{display:grid;gap:8px}
+.opts button{min-height:48px;text-align:left;padding:10px 14px;border:1.5px solid var(--grid);border-radius:10px;background:var(--bg);color:var(--ink)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.fb{min-height:4.5em;margin-top:10px}
+.score{font-weight:700;color:var(--blue)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gallery figure{margin:0;background:var(--soft);border-radius:10px;padding:10px;text-align:center}
+.gallery svg{width:90px;height:auto}
+.gallery figcaption{font-weight:600;font-size:14px}.gallery small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+@media(max-width:700px){.drill{grid-template-columns:minmax(0,1fr)}.stage{min-height:220px}}
+</style>
+<section class="panel wrap" id="glass">
+  <h2>Name that glassware</h2>
+  <p>Expect to be shown equipment and asked to name it. Know the name, what it's for, and how precise it is.</p>
+  <div class="card drill">
+    <div class="stage" id="stage"></div>
+    <div><div class="score" id="gscore">0 / 0</div><p id="gq">Which piece of equipment is this?</p><div class="opts" id="gopts"></div><div class="fb" id="gfb"></div>
+    <button class="nextbtn" id="gnext" style="min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--blue);color:var(--bg);font-weight:600">Next</button></div>
+  </div>
+  <div class="note"><b>Contain vs. deliver.</b> Beakers and Erlenmeyer flasks only <i>contain</i>; their marks are rough. A graduated cylinder reads to ±0.1 mL (estimate one digit between marks). A volumetric pipet <i>delivers</i> one exact volume, within 0.01 mL. A volumetric flask <i>contains</i> one exact volume, used to make solutions. The analytical balance reads to 0.0001 g; close its doors first.</div>
+  <h3>All equipment</h3>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<style>
+.labs{display:grid;gap:16px}
+.lab h3{color:var(--blue);font-size:24px}
+.lab .tag{display:inline-block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.eq{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.eq span{background:var(--soft);border:1px solid var(--grid);border-radius:8px;padding:4px 10px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.lab ul{padding-left:1.2em;margin:.4em 0}
+</style>
+<section class="panel wrap" id="labs">
+  <h2>The five experiments</h2>
+  <div class="labs" id="labcards"></div>
+</section>
+
+<style>
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.meth h3{font-size:20px;color:var(--blue)}.meth ol{padding-left:1.3em;margin:.3em 0}.meth li{margin-bottom:4px}
+.dbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.dbar select{font-size:16px;min-height:44px;padding:0 10px;border:1.5px solid var(--blue);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.dq{font-size:18px;margin:6px 0 12px}
+.dsol{display:none;margin-top:12px}.dsol.on{display:block}.dsol ol{padding-left:1.3em}.dsol li{margin-bottom:6px}
+.btn2{min-height:44px;padding:0 16px;border:1.5px solid var(--blue);border-radius:8px;background:transparent;color:var(--blue);font-weight:600}
+#dans{font-size:16px;padding:10px;border:1.5px solid var(--grid);border-radius:8px;width:min(200px,100%);background:var(--bg);color:var(--ink)}
+</style>
+<style>
+.eqlist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.eqlist a{flex:none;text-decoration:none;color:var(--blue);border:1.5px solid var(--blue);border-radius:20px;padding:6px 12px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.eqc{scroll-margin-top:70px}
+.eqc .big-eq{font:600 clamp(20px,3.4vw,28px)/1.3 ui-monospace,Menlo,monospace;color:var(--blue);background:var(--soft);border-radius:10px;padding:12px 16px;margin:6px 0 12px;overflow-x:auto}
+.eqc .tag{font-size:13px;color:var(--mut)}
+.eqc h3{font-size:21px;margin-bottom:2px}
+.eqc table{margin:6px 0 10px}
+.eqc td:first-child{font-family:ui-monospace,Menlo,monospace;font-weight:600;white-space:nowrap;color:var(--blue)}
+.solved{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.solved span{font-family:ui-monospace,Menlo,monospace;font-size:15px;border:1.5px solid var(--ok);color:var(--ok);border-radius:8px;padding:4px 10px}
+.eqc .ex{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0}
+.eqc h4{margin:10px 0 4px;font-size:15px}
+</style>
+<section class="panel wrap" id="eqs">
+  <h2>Equation sheet, explained</h2>
+  <p>Every equation from the five labs, written the way it's likely printed on the exam. For each one: what every symbol means and its units, the equation already solved for each unknown, when to use it, a worked example, and the trap. Tap an equation to jump to it.</p>
+  <div class="eqlist" id="eqnav"></div>
+  <div id="eqcards"></div>
+</section>
+<section class="panel wrap" id="methods">
+  <h2>How to solve each problem type</h2>
+  <p>The exam will use new numbers, so learn the method. Each card gives the <b>trigger</b> (how to recognize the problem), the steps with <b>why</b> each one works, and the classic trap. Then go to Random drill and practice it with fresh numbers.</p>
+  <div class="meth" id="methcards"></div>
+</section>
+<section class="panel wrap" id="drill">
+  <h2>Random drill</h2>
+  <p>New numbers every time. Try it on paper first, then check. The worked solution explains each step.</p>
+  <div class="dbar"><label for="dsel" style="font-weight:600">Problem type</label><select id="dsel"></select><span class="score" id="dscore">0 / 0</span></div>
+  <div class="card"><small id="dlab" style="color:var(--mut)"></small><div class="dq" id="dq"></div><div id="dinput"></div><div class="dfb fb" id="dfb"></div>
+  <div class="dbar"><button class="btn2" id="dshow">Show solution</button><button class="big" id="dnext">New problem</button></div>
+  <div class="dsol" id="dsol"></div></div>
+</section>
+
+<style>
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.gr svg{width:100%;height:auto;background:var(--soft);border-radius:10px}
+</style>
+<section class="panel wrap" id="graphs">
+  <h2>Reading the graphs</h2>
+  <p>Every graph question asks one of four things: <b>which plot is most linear</b> (highest R²), <b>what the slope means</b>, <b>what the intercept means</b>, or <b>which points are bad</b>.</p>
+  <div class="gr" id="graphcards"></div>
+</section>
+
+<style>
+.fc{display:grid;gap:10px}
+.fc details{background:var(--bg);border:1.5px solid var(--grid);border-radius:10px;padding:12px 14px}
+.fc summary{cursor:pointer;font-weight:600;min-height:28px}
+.fc summary small{color:var(--blue);font-weight:600;margin-right:6px}
+.fc details p{margin:.6em 0 0}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filter button{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--blue);background:transparent;color:var(--blue)}
+.filter button.on{background:var(--blue);color:var(--bg)}
+</style>
+<section class="panel wrap" id="cards">
+  <h2>Flashcards</h2>
+  <p>Say the answer out loud before you open the card.</p>
+  <div class="filter" id="fcfilter"></div>
+  <div class="fc" id="fclist"></div>
+</section>
+
+<style>
+.ex-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.timer{font:700 28px/1 ui-monospace,Menlo,monospace;color:var(--blue)}
+.q{background:var(--bg);border:1.5px solid var(--grid);border-radius:12px;padding:16px;margin-bottom:12px}
+.q h4{margin:0 0 8px;font-size:16px}.q h4 span{color:var(--mut);font-weight:400}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;cursor:pointer;min-height:44px}
+.q label:hover{background:var(--soft)}
+.q input[type=text]{font-size:16px;padding:10px;border:1.5px solid var(--grid);border-radius:8px;width:min(220px,100%);background:var(--bg);color:var(--ink)}
+.q .res{margin-top:8px;display:none}.graded .q .res{display:block}
+.q.good{border-color:var(--ok)}.q.bad{border-color:var(--red)}
+.q svg{width:min(160px,50%);display:block;margin:6px 0}
+.big{min-height:48px;padding:0 20px;border:0;border-radius:10px;background:var(--blue);color:var(--bg);font-weight:700}
+.total{font-size:clamp(28px,5vw,44px);font-weight:700;color:var(--blue)}
+</style>
+<section class="panel wrap" id="exam">
+  <div class="ex-top"><h2 style="margin:0">Practice exam, 48 points</h2><div class="timer" id="timer">20:00</div></div>
+  <p>10 questions in the same format as the real one, with <b>new numbers and molecules every time you start</b>. The timer starts when you click Start. Calculation answers are accepted within about 1.5%.</p>
+  <button class="big" id="start">Start exam</button>
+  <form id="ex" hidden></form>
+  <div id="result"></div>
+</section>
+
+<script>
+{
+const S={stroke:'currentColor','stroke-width':2.2,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'};
+const at=o=>Object.entries(o).map(([k,v])=>`${k}="${v}"`).join(' ');
+const svg=b=>`<svg viewBox="0 0 100 120" aria-hidden="true"><g ${at(S)}>${b}</g></svg>`;
+const L='fill="var(--liq)" stroke="none"';
+const G=[
+ {n:'Beaker',d:'Contains and mixes liquids. Marks are rough (±5%). Never use it to measure.',s:`<path ${L} d="M31 60H79V100Q79 104 75 104H35Q31 104 31 100Z"/><path d="M26 18L31 22V100Q31 104 35 104H75Q79 104 79 100V22L82 18"/><path d="M79 40h-8M79 55h-8M79 70h-8"/>`},
+ {n:'Erlenmeyer flask',d:'Conical flask. Swirling, heating and titrations without splashing. Contains only.',s:`<path ${L} d="M33 78L22 100Q21 104 26 104H84Q89 104 88 100L77 78Z"/><path d="M45 12V44L22 100Q21 104 26 104H84Q89 104 88 100L65 44V12M42 12H68"/>`},
+ {n:'Graduated cylinder',d:'Measures volume to ±0.1 mL (25 mL). Read the bottom of the meniscus at eye level.',s:`<path ${L} d="M44 50H62V98H44Z"/><path d="M44 8V98M62 8V98M40 8H66M34 98H72V106H34Z"/><path d="M62 20h-6M62 32h-6M62 44h-6M62 56h-6M62 68h-6M62 80h-6"/>`},
+ {n:'Volumetric flask',d:'Contains one exact volume. Used to make a solution or a dilution to the line.',s:`<path ${L} d="M33 78Q30 104 54 106Q78 104 75 78Q72 66 60 62H48Q36 66 33 78Z"/><path d="M49 8V60Q32 66 32 84Q32 106 54 106Q76 106 76 84Q76 66 59 60V8M45 8H63M49 26H59"/>`},
+ {n:'Volumetric pipet',d:'Delivers one exact volume (5.00 mL ±0.01). Fill above the line with a bulb, drain to the line.',s:`<path d="M51 4V40Q40 46 40 58Q40 70 51 76V110L53 116L55 110V76Q66 70 66 58Q66 46 55 40V4M49 22H57"/><path ${L} d="M44 58Q44 68 53 72Q62 68 62 58Z"/>`},
+ {n:'Buret',d:'Delivers variable, precise volumes through a stopcock. Used for titrations. Read top to bottom.',s:`<path d="M48 4V92L52 100V112M56 4V92L52 100M40 96H64M64 92V100"/><path d="M56 16h-4M56 28h-4M56 40h-4M56 52h-4M56 64h-4M56 76h-4"/><path ${L} d="M49 40H55V90H49Z"/>`},
+ {n:'Test tube',d:'Small reactions and observations. Not for measuring.',s:`<path ${L} d="M44 70V96Q50 108 56 96V70Z"/><path d="M42 10H58M44 10V96Q50 108 56 96V10"/>`},
+ {n:'Funnel',d:'Transfers liquids or holds filter paper for filtration.',s:`<path d="M18 22H82L56 62V108H48V62Z"/>`},
+ {n:'Watch glass',d:'Covers a beaker or holds a solid while weighing or drying.',s:`<path d="M14 64Q50 92 86 64"/><path d="M14 64Q50 84 86 64"/>`},
+ {n:'Cuvette',d:'Holds the sample in a spectrophotometer (Beer\'s law). Path length b = 1.00 cm. Wipe the clear sides, touch the frosted ones.',s:`<path ${L} d="M40 50H64V102H40Z"/><path d="M38 30H66V104H38ZM36 22H68V30H36Z"/><path d="M38 40H66" stroke-dasharray="3 3"/>`},
+ {n:'Pipet bulb',d:'Draws liquid into a pipet. Never pipet by mouth, and don\'t force it far onto the pipet.',s:`<circle cx="50" cy="50" r="26"/><path d="M45 76V110H55V76"/>`},
+ {n:'Wash bottle',d:'Squeeze bottle of distilled water for rinsing and filling to a line.',s:`<path ${L} d="M30 60H70V100Q70 104 66 104H34Q30 104 30 100Z"/><path d="M34 34H66L70 44V100Q70 104 66 104H34Q30 104 30 100V44Z M44 34V24H56V34M50 24V14L74 10"/>`},
+ {n:'Thermometer / temperature probe',d:'Measures temperature. Convert to kelvin for gas calculations (K = °C + 273.15).',s:`<path d="M46 8V88A10 10 0 1 0 54 88V8Z"/><circle cx="50" cy="96" r="6" fill="var(--red)" stroke="none"/><path d="M50 40V90" stroke="var(--red)"/><path d="M54 20h4M54 32h4M54 44h4M54 56h4M54 68h4"/>`},
+ {n:'Syringe',d:'Gas laws Part A: traps air at a set volume on the pressure sensor. Add 0.8 mL for air in the sensor.',s:`<path d="M10 48H70V72H10ZM70 56H82V64H70M82 60H92M4 44V76M4 60H10"/><path d="M24 48v6M36 48v6M48 48v6M60 48v6"/>`},
+ {n:'Hot plate / stirrer',d:'Heats the water bath; the stir bar spins inside. The surface stays hot after it is off.',s:`<path d="M14 54H86V88H14Z M10 48H90V54H10Z"/><circle cx="34" cy="72" r="6"/><circle cx="66" cy="72" r="6"/>`},
+ {n:'Analytical balance',d:'Reads to 0.0001 g. Close the doors, don\'t lean on the bench, use the same balance every time.',s:`<path d="M14 26H86V96H14ZM14 26L30 14H70L86 26M30 80H70V86H30ZM40 72H60V80H40ZM22 96V104H78V96"/>`}
+];
+const tabs=[['glass','Glassware'],['labs','Experiments'],['eqs','Equation sheet'],['methods','How to solve'],['drill','Random drill'],['graphs','Graphs'],['cards','Flashcards'],['exam','Practice exam']];
+const T=document.getElementById('tabs');
+T.innerHTML=tabs.map(([id,l])=>`<button role="tab" data-t="${id}" aria-selected="false">${l}</button>`).join('');
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));T.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));try{localStorage.setItem('labtab',id)}catch(e){}}
+T.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+let saved='glass';try{saved=localStorage.getItem('labtab')||'glass'}catch(e){}show(saved);
+
+document.getElementById('gallery').innerHTML=G.map(g=>`<figure>${svg(g.s)}<figcaption>${g.n}</figcaption><small>${g.d}</small></figure>`).join('');
+let gi,gok=0,gtot=0,answered=false;
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function gnew(){answered=false;gi=Math.floor(Math.random()*G.length);const opts=shuf([gi,...shuf(G.map((_,i)=>i).filter(i=>i!==gi)).slice(0,3)]);
+ document.getElementById('stage').innerHTML=svg(G[gi].s);
+ document.getElementById('gopts').innerHTML=opts.map(i=>`<button data-i="${i}">${G[i].n}</button>`).join('');
+ document.getElementById('gfb').textContent='';}
+document.getElementById('gopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;gtot++;const i=+b.dataset.i;
+ if(i===gi){gok++;b.classList.add('right')}else{b.classList.add('wrong');document.querySelector(`#gopts [data-i="${gi}"]`).classList.add('right')}
+ document.getElementById('gscore').textContent=`${gok} / ${gtot}`;document.getElementById('gfb').innerHTML=`<b>${G[gi].n}.</b> ${G[gi].d}`;});
+document.getElementById('gnext').addEventListener('click',gnew);gnew();
+
+const LABS=[
+ {t:'Exp. 1: Conservation Laws',g:'Is mass conserved? Is volume conserved when two liquids mix?',eq:['m = m(flask+5 mL) − m(flask before)','V = m ÷ ρ','ρ = m ÷ V','mean = Σx ÷ n','deviation = x − mean','s = √[Σ(x − mean)² ÷ (n − 1)]'],
+  p:['<b>Part A, calibration:</b> pipet 5 mL of water 5 times, weigh after each. V = m ÷ ρ(water at that temperature, read from the density vs. T graph). Repeat with acetone, then ρ(acetone) = average mass ÷ average pipet volume.','<b>Part B:</b> water + water (the <b>control</b>) and water + acetone in a 25 mL graduated cylinder, 3 trials each, one in reverse order.','<b>Result:</b> mass is always conserved. Volume is conserved for water + water (10.0 mL) but <b>not</b> for water + acetone (less than 10 mL): the molecules H-bond and pack more tightly, and the mixture gets warm.','<b>What limits the volume conclusion:</b> the graduated cylinder (±0.1 mL), not the pipet.'],
+  d:'Typical class data: pipet 5.001 mL, s = 0.0209 mL, acetone 0.787 g/mL. Water + acetone gave 9.8, 10.1 and 9.5 mL.',w:'A heavy first acetone aliquot is usually water left in the pipet: rinse with the new liquid first. A trial mass about 1 g off from the others is usually a recording slip, so check it against the volume.'},
+ {t:'Exp. 3: Gas Laws',g:'Find how P relates to V (constant T, n) and to T (constant V, n).',eq:['PV = k','P₁V₁ = P₂V₂','P₁/T₁ = P₂/T₂','P₂ = P₁T₂ ÷ T₁','K = °C + 273.15','% error = |exp − theo| ÷ theo × 100'],
+  p:['<b>Part A:</b> syringe on a pressure sensor; set volumes 5–20 mL. <b>Add 0.8 mL</b> to each reading for air in the sensor. Below 5 mL isn\'t reliable.','Plot P, 1/P and log P against V. The highest R² wins: <b>1/P vs V</b> is linear, so P is <b>inversely</b> proportional to V (Boyle).','<b>Part B:</b> sealed 125 mL Erlenmeyer flask in a water bath, cooled from boiling to 0 °C. P is <b>directly</b> proportional to T in kelvin.','<b>Absolute zero:</b> plot T(°C) on y vs P on x. The <b>y-intercept</b> is absolute zero (accepted −273.15 °C).','<b>Molecular reason:</b> hotter means faster molecules, more frequent and harder collisions with the walls, and higher pressure.'],
+  d:'Typical class data: 1/P vs V had R² = 0.9997, average k = 1094 kPa·mL. Absolute zero −337.2 °C (23.45% error).',w:'Part B data is often noisy (R² around 0.84–0.88 is common), and the wrong plot can score highest. Points near 100 °C often jump up (readings taken before the flask matched the bath, or a leak), and those bent points push absolute zero too low.'},
+ {t:'Exp. 4: Beer\'s Law',g:'Absorbance is proportional to concentration; use a calibration curve to find an unknown.',eq:['A = εbc','c = A ÷ (εb)','ε = A ÷ (bc)','slope of A vs c = εb','M₁V₁ = M₂V₂','mol = g ÷ MM; M = mol ÷ L'],
+  p:['Find <b>λmax</b> from the absorbance vs. wavelength scan. Measure there because the absorbance is largest, giving the best sensitivity.','Make a dilution series (100%, 50%, 25%, 12.5%) and plot A vs c with the line <b>forced through (0, 0)</b>: a blank (pure solvent) reads zero.','Adding (0, 0) as a data point isn\'t the same thing. The regression can still give a non-zero intercept.','Longer path length (b) means higher absorbance; the light passes more absorbing particles.','The molar mass of CuSO₄·5H₂O (249.68 g/mol) <b>includes the water</b>.'],
+  d:'Typical class data: λmax 818.4 nm, slope 13.74 M⁻¹ (R² = 0.9994). Sample: 0.2900 g in 25.0 mL = 0.04646 M, A = 0.610, ε = 13.1 M⁻¹cm⁻¹.',w:'Divide % error by the expected value: (0.638 − 0.610) ÷ 0.638 = 4.4%, not 4.6%.'},
+ {t:'From Atoms to Molecules',g:'Lewis structure → geometry → bond angle → polarity → octet violations. Model kits, no chemicals.',eq:['regions = bonded atoms + lone pairs','double/triple bond = 1 region','ΔEN = |EN₁ − EN₂|'],
+  p:['Least electronegative atom in the center. <b>H is never central.</b>','Electron geometries: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedral 109.5°, 5 trigonal bipyramidal 90°/120°, 6 octahedral 90°. Lone pairs squeeze angles smaller and go <b>equatorial</b> in a trigonal bipyramid.','<b>Polar molecule</b> = polar bonds arranged asymmetrically (or different bonds). Symmetric shapes cancel: CO₂, BF₃, XeF₄, CH₄ are nonpolar.','<b>Octet violators:</b> B has 6 e⁻ (BF₃), Be has 4, H has 2, and period 3+ can expand (SF₄ has 10, XeF₄ has 12).','<b>Lab-manual bond rule:</b> when ΔEN is 1.6–2.0, decide by the atoms: metal + nonmetal is ionic, two nonmetals are polar covalent (HF, B–F).'],
+  d:'Expected answers: CO₂ linear nonpolar; BF₃ trigonal planar nonpolar; SO₂ bent polar; H₂O bent polar; SF₄ seesaw polar; XeF₄ square planar nonpolar; ethanol, acetone and dimethyl ether all polar.',w:'The lecture sheet uses ≥1.8 for ionic. On this exam, use the lab manual\'s 1.6–2.0 rule.'},
+ {t:'Exp. 9: Intermolecular Forces',g:'Rank IMF strength from how fast liquids evaporate (ΔT) and from vapor pressure.',eq:['ΔT = Tmax − Tmin','P(air) = P(atm) × T ÷ T(room)','P(vapor) = P(measured) − P(air)'],
+  p:['Evaporation is <b>endothermic</b>, so the probe cools. <b>Big ΔT = fast evaporation = weak IMF.</b> Small ΔT = strong IMF.','Alcohols (–OH) have <b>H-bonding</b> + dipole + dispersion. Alkanes have <b>dispersion only</b>.','Same molar mass, different IMF: n-pentane (72) ΔT 18.8 vs 1-butanol (74) ΔT 2.6. H-bonding makes the difference.','Within a family, a longer chain means more electrons and surface area, so stronger dispersion and a smaller ΔT.','<b>Vapor pressure</b> rises with temperature (more molecules have enough KE to escape) and is <b>higher when IMF are weaker</b> (methanol > ethanol).'],
+  d:'Typical ΔT (°C): methanol 16.62, ethanol 7.98, 1-propanol 4.90, 1-butanol 2.61, n-pentane 18.76, n-hexane 14.11.',w:'A methanol vapor pressure that comes out negative (like −1.27 kPa at 2.67 °C) is impossible. The flask wasn\'t at bath temperature yet, or it leaked. Also, a vapor-pressure calculation uses the <b>air-pressure correction</b> first; don\'t subtract atmospheric pressure directly.'}
+];
+document.getElementById('labcards').innerHTML=LABS.map(l=>`<article class="card lab"><h3>${l.t}</h3><span class="tag">${l.g}</span><div class="eq">${l.eq.map(e=>`<span>${e}</span>`).join('')}</div><ul>${l.p.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>${l.d}</b></p><div class="note"><b>Watch for:</b> ${l.w}</div></article>`).join('');
+
+function plot(pts,opt){const W=320,H=210,m=34;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=opt.x0??Math.min(...xs),x1=opt.x1??Math.max(...xs),y0=opt.y0??Math.min(...ys),y1=opt.y1??Math.max(...ys);
+ const X=x=>m+(x-x0)/(x1-x0)*(W-m-12),Y=y=>H-m+6-(y-y0)/(y1-y0)*(H-m-14);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.title}"><g stroke="var(--mut)" stroke-width="1"><line x1="${m}" y1="${H-m+6}" x2="${W-8}" y2="${H-m+6}"/><line x1="${m}" y1="8" x2="${m}" y2="${H-m+6}"/></g>`;
+ if(opt.line)s+=`<line x1="${X(opt.line[0][0])}" y1="${Y(opt.line[0][1])}" x2="${X(opt.line[1][0])}" y2="${Y(opt.line[1][1])}" stroke="var(--red)" stroke-width="2"/>`;
+ s+=pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--blue)"/>`).join('');
+ s+=`<text x="${(W+m)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--ink)">${opt.xl}</text><text x="12" y="${(H-m)/2}" font-size="12" fill="var(--ink)" transform="rotate(-90 12 ${(H-m)/2})" text-anchor="middle">${opt.yl}</text>`;
+ if(opt.mark)s+=`<text x="${X(opt.mark[0])+6}" y="${Y(opt.mark[1])-4}" font-size="12" fill="var(--red)">${opt.mark[2]}</text>`;
+ return s+'</svg>'}
+const PV=[[5.8,191.0],[7.8,143.4],[9.8,113.2],[12.8,84.5],[14.8,73.5],[16.8,64.5],[18.8,57.0]];
+const GR=[
+ {h:'P vs V curves (R² 0.906)',svg:plot(PV,{xl:'Volume (mL)',yl:'P (kPa)',title:'Pressure vs volume'}),t:'A curve, not a line. Don\'t pick it just because it "goes down." Compare R² values.'},
+ {h:'1/P vs V is straight (R² 0.9997)',svg:plot(PV.map(p=>[p[0],1/p[1]]),{xl:'Volume (mL)',yl:'1/P',title:'1/P vs volume',line:[[5.8,1/191],[18.8,1/57]]}),t:'Most linear plot, so P ∝ 1/V: inversely proportional. PV = k. Use k to predict P at any V: P = k ÷ V.'},
+ {h:'T(°C) vs P: the intercept is absolute zero',svg:plot([[90,5],[95,20],[100,38],[105,55],[110,72]],{x0:0,x1:115,y0:-300,y1:100,xl:'Pressure (kPa)',yl:'T (°C)',title:'Temperature vs pressure extrapolated',line:[[0,-273],[110,72]],mark:[0,-273,'y-intercept ≈ −273 °C']}),t:'Extend the line to P = 0. The y-intercept b in y = mx + b is your absolute zero. Then % error = |b − (−273.15)| ÷ 273.15 × 100.'},
+ {h:'Beer\'s law calibration line',svg:plot([[0.0125,0.162],[0.025,0.338],[0.05,0.665],[0.1,1.387]],{x0:0,y0:0,x1:0.105,y1:1.45,xl:'Concentration (M)',yl:'Absorbance',title:'Absorbance vs concentration',line:[[0,0],[0.105,1.443]]}),t:'Through the origin. Slope = εb. To find an unknown: c = A ÷ slope. Doubling c doubles A.'},
+ {h:'ΔT vs molar mass for the alcohols',svg:plot([[32.04,16.62],[46.07,7.98],[60.10,4.90],[74.12,2.61]],{xl:'Molar mass (g/mol)',yl:'ΔT (°C)',title:'Delta T vs molar mass'}),t:'Negative trend: heavier alcohol, stronger dispersion, slower evaporation, smaller ΔT. All four H-bond, so the chain length explains the difference.'},
+ {h:'Vapor pressure vs temperature',svg:plot([[0.4,0.32],[13.6,2.11],[20.3,3.63],[33.9,6.39]],{xl:'Temperature (°C)',yl:'VP (kPa)',title:'Ethanol vapor pressure vs temperature'}),t:'Rises with T (more molecules have enough KE to escape). The liquid with weaker IMF sits higher on the graph.'}
+];
+document.getElementById('graphcards').innerHTML=GR.map(g=>`<div class="card"><h3 style="font-size:19px">${g.h}</h3>${g.svg}<p>${g.t}</p></div>`).join('');
+
+const FC=[
+ ['Cons.','What was the control experiment, and what is another one?','Water + water. Another: acetone + acetone (any liquid mixed with itself).'],
+ ['Cons.','Why does water + acetone give less than 10.0 mL?','They hydrogen-bond and pack more tightly together than either liquid alone. The mixture warms because energy is released.'],
+ ['Cons.','Pipet delivers 4.985 g water at 22 °C (ρ = 0.9978 g/mL). Volume?','V = m ÷ ρ = 4.985 ÷ 0.9978 = 4.996 mL.'],
+ ['Cons.','Why rinse the pipet with acetone before using acetone?','Leftover water changes the mass delivered. A heavy first acetone aliquot is the classic sign.'],
+ ['Cons.','Why do you need several trials?','To check reproducibility, catch one bad measurement, and calculate precision (standard deviation).'],
+ ['Gas','What stays constant in Part A? In Part B?','A: temperature and moles. B: volume and moles.'],
+ ['Gas','k = 1094 kPa·mL. Pressure at 45 mL?','P = k ÷ V = 1094 ÷ 45 = 24.3 kPa.'],
+ ['Gas','What happens to P if T (in kelvin) doubles at constant V?','P doubles: P₁/T₁ = P₂/T₂.'],
+ ['Gas','Why add 0.8 mL to each syringe reading?','For the air trapped inside the pressure sensor.'],
+ ['Gas','Would pure N₂ improve the results?','Not much. Air is ~78% N₂ and both behave nearly ideally at lab conditions.'],
+ ['Beer','Why measure at λmax?','The absorbance is greatest there, so the measurement is most sensitive and least affected by small wavelength errors.'],
+ ['Beer','A = 0.550, b = 1.00 cm, c = 0.0400 M. ε?','ε = A ÷ (bc) = 0.550 ÷ 0.0400 = 13.8 M⁻¹cm⁻¹.'],
+ ['Beer','10.00 mL of 0.1000 M diluted to 25.00 mL. New M?','M₂ = M₁V₁ ÷ V₂ = 0.1000 × 10.00 ÷ 25.00 = 0.04000 M.'],
+ ['Beer','Why force the line through (0, 0)?','A blank with no solute has zero absorbance once the instrument is zeroed with pure solvent.'],
+ ['VSEPR','SF₄: shape, angles, polar?','Seesaw (4 bonds + 1 lone pair); 90°, 120°, 180°; polar; S has 10 e⁻.'],
+ ['VSEPR','XeF₄: shape and polarity?','Square planar (4 bonds + 2 lone pairs); nonpolar because the dipoles cancel; Xe has 12 e⁻.'],
+ ['VSEPR','Why is BF₃ an octet violator, and is it polar?','B has only 6 valence electrons. Trigonal planar and symmetric, so nonpolar.'],
+ ['VSEPR','Acetone: geometry around the central C?','Trigonal planar, 120°. The CH₃ carbons are tetrahedral, 109.5°.'],
+ ['IMF','Which has the smallest ΔT: methanol, n-pentane, 1-butanol or n-hexane?','1-butanol: hydrogen bonding plus the longest chain, so the strongest IMF and the slowest evaporation.'],
+ ['IMF','Why is evaporation endothermic?','Energy is needed to overcome the intermolecular attractions, so it is absorbed from the probe and the temperature drops.'],
+ ['IMF','Which has the higher vapor pressure, methanol or ethanol?','Methanol: both H-bond, but its smaller size gives weaker dispersion, so it escapes more easily.'],
+ ['IMF','What 3 conditions are needed for hydrogen bonding?','H bonded directly to N, O or F, and a lone pair on N, O or F in a nearby molecule.'],
+ ['IMF','P(atm) 99.14 kPa at 294.16 K. Air pressure in the flask at 305.92 K?','P = 99.14 × 305.92 ÷ 294.16 = 103.10 kPa.']
+];
+let fcf='All';const cats=['All',...new Set(FC.map(f=>f[0]))];
+function fcdraw(){document.getElementById('fcfilter').innerHTML=cats.map(c=>`<button class="${c===fcf?'on':''}" data-c="${c}">${c}</button>`).join('');
+ document.getElementById('fclist').innerHTML=FC.filter(f=>fcf==='All'||f[0]===fcf).map(f=>`<details><summary><small>${f[0]}</small>${f[1]}</summary><p>${f[2]}</p></details>`).join('');}
+document.getElementById('fcfilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fcf=b.dataset.c;fcdraw()}});fcdraw();
+
+const EQ=[
+ {id:'density',lab:'Conservation Laws',name:'Density',eq:'ρ = m / V',sym:[['ρ','density','g/mL'],['m','mass','g'],['V','volume','mL']],solved:['ρ = m ÷ V','m = ρ × V','V = m ÷ ρ'],
+  use:['Pipet calibration: you weighed water and know its density at that temperature → find V.','Density of an unknown (acetone): average mass ÷ calibrated average volume.'],
+  ex:'4.985 g of water at 22 °C (ρ = 0.9978 g/mL): V = 4.985 ÷ 0.9978 = 4.996 mL.',trap:'Water density is just under 1, so V comes out slightly bigger than m. If yours is smaller, you multiplied.'},
+ {id:'diff',lab:'Conservation Laws',name:'Mass by difference',eq:'m(liquid) = m(flask after) − m(flask before)',sym:[['m(after)','flask + liquid, after this addition','g'],['m(before)','flask just before this addition','g']],solved:['m(liquid) = m(after) − m(before)'],
+  use:['Every time you add 5 mL and reweigh.','Mass of liquid in the graduated cylinder: m(cylinder + liquid) − m(empty cylinder).'],
+  ex:'Before 83.690 g, after 88.666 g: m = 88.666 − 83.690 = 4.976 g.',trap:'"Before" means just before this addition, not the empty flask. Keep the balance’s decimal places.'},
+ {id:'stats',lab:'Conservation Laws',name:'Mean, deviation, standard deviation',eq:'x̄ = Σx / n     dev = xᵢ − x̄     s = √[ Σ(xᵢ − x̄)² / (n − 1) ]',sym:[['x̄','mean (average)','same units as data'],['xᵢ','one measurement',''],['n','number of measurements','—'],['s','standard deviation (spread)','same units as data']],solved:['x̄ = (x₁ + x₂ + … + xₙ) ÷ n','dev = xᵢ − x̄','s = √(sum of dev² ÷ (n − 1))'],
+  use:['"Precision", "reproducibility", "how consistent". A small s means precise.','The deviations add to about 0; that is why you square them.'],
+  ex:'Volumes 4.996, 4.987, 5.007, 4.981, 5.034 mL: x̄ = 5.001; devs −0.005, −0.014, 0.006, −0.020, 0.033; Σdev² = 0.001746; ÷ 4 = 0.000437; s = 0.0209 mL.',trap:'Dividing by n instead of n − 1. Deviations keep their sign; only s is always positive.'},
+ {id:'perr',lab:'All labs',name:'Percent error',eq:'% error = |experimental − accepted| / accepted × 100',sym:[['experimental','your measured or calculated value',''],['accepted','theoretical, literature, or expected value','']],solved:['% error = |exp − acc| ÷ |acc| × 100'],
+  use:['Absolute zero vs −273.15 °C.','Measured absorbance vs expected absorbance from the trendline.','Your acetone density vs the literature value (0.784–0.791 g/mL).'],
+  ex:'Absolute zero −337.2 °C: |−337.2 − (−273.15)| ÷ 273.15 × 100 = 23.4%.',trap:'The accepted or expected value goes on the bottom, never your measured value. Use the absolute value; % error is never negative.'},
+ {id:'kelvin',lab:'Gas Laws · IMF',name:'Celsius to kelvin',eq:'T(K) = T(°C) + 273.15',sym:[['T(K)','absolute temperature','K'],['T(°C)','Celsius temperature','°C']],solved:['K = °C + 273.15','°C = K − 273.15'],
+  use:['Before ANY gas calculation with temperature (P/T, air correction).','Not needed for ΔT, because a difference is the same in °C and K.'],
+  ex:'2.67 °C + 273.15 = 275.82 K.',trap:'Using °C in P₁/T₁ = P₂/T₂ gives a wrong answer and can even divide by zero at 0 °C.'},
+ {id:'pressure',lab:'Gas Laws',name:'Pressure units',eq:'1 atm = 101.325 kPa = 760 torr = 14.6959 psi',sym:[['atm','atmospheres',''],['kPa','kilopascals (what the Vernier sensor reads)',''],['torr','mm Hg','']],solved:['kPa = atm × 101.325','atm = kPa ÷ 101.325','torr = atm × 760'],
+  use:['When the question gives one unit and asks for another, or two pressures are in different units.'],
+  ex:'99.14 kPa ÷ 101.325 = 0.9784 atm.',trap:'Both pressures in one equation must be in the same unit.'},
+ {id:'prop',lab:'Gas Laws',name:'Types of proportionality',eq:'direct: y = kx     inverse: y = k/x  (yx = k)     log: y = k log(x)',sym:[['k','proportionality constant (the slope of the linear plot)',''],['R²','how well a line fits: closer to 1 is better','—']],solved:['direct: k = y ÷ x','inverse: k = y × x'],
+  use:['You plot P, 1/P and log P against V or T. The plot with R² closest to 1 tells you which type.','1/P vs V straight → inverse. P vs T straight → direct.'],
+  ex:'R²: P vs V 0.906, 1/P vs V 0.9997, log P vs V 0.977 → inverse: P ∝ 1/V.',trap:'"The graph goes down" does not mean inverse. Only the highest R² decides.'},
+ {id:'boyle',lab:'Gas Laws',name:'Boyle’s law (constant T, n)',eq:'PV = k     P₁V₁ = P₂V₂',sym:[['P','pressure','kPa (any, but match)'],['V','volume','mL (any, but match)'],['k','constant for that gas sample','kPa·mL']],solved:['P₂ = P₁V₁ ÷ V₂','V₂ = P₁V₁ ÷ P₂','P = k ÷ V','k = P × V'],
+  use:['Syringe: volume changes at room temperature.','"Based on your data, what pressure at 45 mL?" → P = k ÷ V using your average k.'],
+  ex:'k = 1094 kPa·mL, V = 45 mL: P = 1094 ÷ 45 = 24.3 kPa.',trap:'Smaller V must give bigger P. Remember the +0.8 mL sensor correction if the problem gives raw syringe readings.'},
+ {id:'gay',lab:'Gas Laws',name:'Gay-Lussac’s law (constant V, n)',eq:'P₁ / T₁ = P₂ / T₂',sym:[['P','pressure','kPa'],['T','temperature','K only']],solved:['P₂ = P₁ × T₂ ÷ T₁','T₂ = T₁ × P₂ ÷ P₁'],
+  use:['Sealed flask in a water bath; temperature changes.','"If T doubles, what happens to P?" → P doubles (T in kelvin).'],
+  ex:'100.0 kPa at 20.0 °C (293.15 K) → at 80.0 °C (353.15 K): P₂ = 100.0 × 353.15 ÷ 293.15 = 120.5 kPa.',trap:'Kelvin only. Hotter means higher P.'},
+ {id:'line',lab:'All graphs',name:'Trendline (linear regression)',eq:'y = mx + b',sym:[['y','vertical-axis variable',''],['x','horizontal-axis variable',''],['m','slope (Δy ÷ Δx)',''],['b','y-intercept (the y value when x = 0)','']],solved:['y = mx + b','x = (y − b) ÷ m','through origin: x = y ÷ m'],
+  use:['Beer’s law: y = A, x = c, slope = εb, b forced to 0.','Absolute zero: y = T(°C), x = P, so b is absolute zero (T when P = 0).','Boyle: 1/P vs V, slope = 1/k.'],
+  ex:'T(°C) vs P gives y = 3.9682x − 337.2151, so absolute zero = −337.2 °C.',trap:'Know which variable is on which axis. Absolute zero is the intercept, not the slope. A calibration slope is εb, not ε, unless b = 1 cm.'},
+ {id:'beer',lab:'Beer’s Law',name:'Beer’s law',eq:'A = ε b c',sym:[['A','absorbance (no units)','—'],['ε','molar absorptivity (how strongly it absorbs)','M⁻¹cm⁻¹'],['b','path length (cuvette width)','cm, usually 1.00'],['c','concentration','M (mol/L)']],solved:['A = εbc','c = A ÷ (εb)','ε = A ÷ (bc)','b = A ÷ (εc)'],
+  use:['Find an unknown concentration from its absorbance and a calibration line.','Find ε from a known solution.','Conceptual: double c or b → A doubles. Measure at λmax for the most sensitivity.'],
+  ex:'A = 0.610, b = 1.00 cm, c = 0.04646 M: ε = 0.610 ÷ (1.00 × 0.04646) = 13.1 M⁻¹cm⁻¹.',trap:'Forgetting b. Absorbance has no units. The line goes through (0, 0) because a blank reads zero.'},
+ {id:'molarity',lab:'Beer’s Law',name:'Moles and molarity',eq:'n = m / MM     M = n / V(L)',sym:[['n','moles','mol'],['m','mass weighed','g'],['MM','molar mass','g/mol'],['M','molarity','mol/L'],['V','volume of solution','L']],solved:['n = m ÷ MM','M = n ÷ V','n = M × V','V = n ÷ M'],
+  use:['"___ g dissolved to make ___ mL" → n first, then M.'],
+  ex:'0.2900 g CuSO₄·5H₂O ÷ 249.68 g/mol = 0.0011615 mol; ÷ 0.02500 L = 0.04646 M.',trap:'mL → L (÷ 1000). For a hydrate, use the molar mass WITH the water (249.68, not 159.61).'},
+ {id:'dilution',lab:'Beer’s Law',name:'Dilution',eq:'M₁V₁ = M₂V₂',sym:[['M₁, V₁','stock concentration and the volume you took','M, mL'],['M₂, V₂','new concentration and the TOTAL final volume','M, mL']],solved:['M₂ = M₁V₁ ÷ V₂','V₁ = M₂V₂ ÷ M₁','V₂ = M₁V₁ ÷ M₂'],
+  use:['Making the calibration standards (each 50% of the last).','"How much stock do I need to make 25.00 mL of 0.0250 M?" → solve for V₁.'],
+  ex:'0.1000 M × 12.50 mL ÷ 25.00 mL = 0.05000 M (a 50% dilution).',trap:'V₂ is the total final volume, not the water added. Volumes just need to match (mL & mL is fine).'},
+ {id:'dt',lab:'IMF',name:'Temperature change on evaporation',eq:'ΔT = T(max) − T(min)',sym:[['T(max)','starting (room) temperature of the probe','°C'],['T(min)','lowest temperature while evaporating','°C'],['ΔT','size of the cooling','°C']],solved:['ΔT = Tmax − Tmin'],
+  use:['Ranking IMF: big ΔT = fast evaporation = WEAK IMF. Small ΔT = STRONG IMF.'],
+  ex:'n-pentane 20.77 − 2.01 = 18.76 °C (weak, dispersion only) vs 1-butanol 21.39 − 18.79 = 2.60 °C (strong, H-bonding).',trap:'Bigger ΔT does not mean stronger forces; it is the opposite.'},
+ {id:'vp',lab:'IMF',name:'Vapor pressure (air correction)',eq:'P(air) = P(atm) × T₂ / T₁     P(vapor) = P(measured) − P(air)',sym:[['P(atm)','room (atmospheric) pressure when sealed','kPa'],['T₁','room temperature when sealed','K'],['T₂','water bath temperature','K'],['P(measured)','sensor reading = air + vapor','kPa']],solved:['P(air) = P(atm) × T₂ ÷ T₁','P(vapor) = P(meas) − P(air)'],
+  use:['Sealed flask with alcohol in baths at different temperatures. It is Gay-Lussac for the air, then Dalton (pressures add).'],
+  ex:'99.14 kPa × 294.65 K ÷ 294.16 K = 99.30 kPa air; 110.21 − 99.30 = 10.91 kPa vapor.',trap:'Do the air correction first; don’t subtract P(atm) directly. A negative vapor pressure means bad data.'},
+ {id:'en',lab:'Atoms to Molecules',name:'Electronegativity difference',eq:'ΔEN = |EN₁ − EN₂|',sym:[['EN','electronegativity (from the table provided)','—']],solved:['ΔEN = larger EN − smaller EN'],
+  use:['Bond type. Small ΔEN = nonpolar covalent; larger = polar covalent; 1.6–2.0 = decide by atoms (metal + nonmetal ionic, two nonmetals polar covalent); above 2.0 ionic.','The more electronegative atom gets δ−.'],
+  ex:'H–F: 4.0 − 2.1 = 1.9, both nonmetals → polar covalent. C–O: 3.5 − 2.5 = 1.0 → polar covalent.',trap:'A polar bond does not make a polar molecule. Symmetric shapes cancel (CO₂, BF₃, CCl₄, XeF₄).'},
+ {id:'regions',lab:'Atoms to Molecules',name:'Electron regions (VSEPR)',eq:'regions = bonded atoms + lone pairs (central atom)',sym:[['bonded atoms','each single, double or triple bond counts as ONE','—'],['lone pairs','non-bonding pairs on the central atom','—']],solved:['2 linear 180° · 3 trigonal planar 120° · 4 tetrahedral 109.5° · 5 trigonal bipyramidal 90°/120° · 6 octahedral 90°'],
+  use:['Regions give the electron geometry; the lone pairs then set the molecular shape (see the VSEPR card in How to solve).'],
+  ex:'H₂O: 2 bonds + 2 lone pairs = 4 → tetrahedral electron geometry, bent shape, < 109.5°, polar.',trap:'Counting a double bond as two regions. Naming the shape from the electron geometry.'}
+];
+document.getElementById('eqnav').innerHTML=EQ.map(e=>`<a href="#eq-${e.id}">${e.eq.split('   ')[0]}</a>`).join('');
+document.getElementById('eqcards').innerHTML=EQ.map(e=>`<article class="card eqc" id="eq-${e.id}"><span class="tag">${e.lab}</span><h3>${e.name}</h3><div class="big-eq">${e.eq}</div>
+ <table class="stack"><thead><tr><th>Symbol</th><th>Means</th><th>Units</th></tr></thead><tbody>${e.sym.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`).join('')}</tbody></table>
+ <h4>Solved for each unknown</h4><div class="solved">${e.solved.map(s=>`<span>${s}</span>`).join('')}</div>
+ <h4>When to use it</h4><ul>${e.use.map(u=>`<li>${u}</li>`).join('')}</ul>
+ <div class="ex"><b>Example:</b> ${e.ex}</div><div class="note"><b>Trap:</b> ${e.trap}</div></article>`).join('');
+document.getElementById('eqnav').addEventListener('click',ev=>{const a=ev.target.closest('a');if(a){ev.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}});
+const R=(a,b,d)=>+(a+Math.random()*(b-a)).toFixed(d),pk=a=>a[Math.floor(Math.random()*a.length)],fx=(x,d)=>Number(x).toFixed(d);
+const RHO={18:0.9986,19:0.9984,20:0.9982,21:0.9980,22:0.9978,23:0.9975,24:0.9973,25:0.9970};
+const EG={2:'linear',3:'trigonal planar',4:'tetrahedral',5:'trigonal bipyramidal',6:'octahedral'};
+const MOL=[['CH₄',4,0,'tetrahedral',0],['NH₃',3,1,'trigonal pyramidal',1],['H₂O',2,2,'bent',1],['CO₂',2,0,'linear',0],['BF₃',3,0,'trigonal planar',0],['SO₂',2,1,'bent',1],['SF₄',4,1,'seesaw',1],['XeF₄',4,2,'square planar',0],['PCl₅',5,0,'trigonal bipyramidal',0],['SF₆',6,0,'octahedral',0],['ClF₃',3,2,'T-shaped',1],['XeF₂',2,3,'linear',0],['CCl₄',4,0,'tetrahedral',0],['CH₂Cl₂',4,0,'tetrahedral',1],['PCl₃',3,1,'trigonal pyramidal',1],['SO₃',3,0,'trigonal planar',0],['BrF₅',5,1,'square pyramidal',1],['H₂S',2,2,'bent',1]];
+const LIQ=[['methanol','alc',32.04,1],['ethanol','alc',46.07,2],['1-propanol','alc',60.10,3],['1-butanol','alc',74.12,4],['n-pentane','alk',72.15,5],['n-hexane','alk',86.18,6],['n-heptane','alk',100.20,7]];
+const GEN=[
+ {k:'massdiff',lab:'Conservation Laws',name:'Mass delivered by difference',
+  how:['Trigger: "flask weighs… after adding it weighs…", or "mass of each 5 mL added".','Subtract the mass from just before this addition: m = m(after) − m(before).','Why: whatever was already in the flask is in both weighings, so it cancels and only the new liquid is left.','Keep 4 decimal places. The analytical balance reads to 0.0001 g, and subtraction keeps decimal places.'],
+  trap:'For the 3rd addition, subtract the mass after the 2nd addition, not the empty flask.',
+  make(){const f=R(70,80,4),n=pk([1,2,3,4]),prev=+(f+5.0*(n-1)+R(-0.03,0.03,4)).toFixed(4),m=R(4.950,5.030,4),t=+(prev+m).toFixed(4);
+   const q=n===1?`An empty flask weighs ${fx(f,4)} g. After one 5 mL aliquot of water it weighs ${fx(t,4)} g. Mass of the aliquot (g)?`:`After ${n-1} aliquot(s) of water, a flask weighs ${fx(prev,4)} g. After the next 5 mL it weighs ${fx(t,4)} g. Mass of that aliquot (g)?`;
+   return{q,a:t-(n===1?f:prev),d:4,u:'g',s:[`This is a "weigh before, weigh after" problem: mass by difference.`,`m = ${fx(t,4)} − ${fx(n===1?f:prev,4)} = ${fx(t-(n===1?f:prev),4)} g.`,`Check: it should be close to 5 g, since 5 mL of water is about 5 g.`]}}},
+ {k:'vol',lab:'Conservation Laws',name:'Pipet volume from mass of water',
+  how:['Trigger: mass of water + temperature (or density) given → "volume delivered" or "calibrate the pipet".','Read ρ of water at that temperature from the table or graph they give you.','ρ = m ÷ V, so V = m ÷ ρ.','Why water: its density at each temperature is known very precisely, so weighing water tells you the true volume.'],
+  trap:'Multiplying m × ρ instead of dividing. Water density is just under 1, so V must come out slightly MORE than m.',
+  make(){const T=pk(Object.keys(RHO)),r=RHO[T],m=R(4.950,5.030,3);return{q:`A 5 mL pipet delivers ${fx(m,3)} g of water at ${T} °C, where ρ(water) = ${r} g/mL. What volume did it deliver (mL)?`,a:m/r,d:3,u:'mL',s:[`Known: mass and density. Want: volume. Rearrange ρ = m/V to V = m ÷ ρ.`,`V = ${fx(m,3)} ÷ ${r} = ${fx(m/r,3)} mL.`,`Check: dividing by a number just under 1 makes it slightly bigger than ${fx(m,3)}. ✓`]}}},
+ {k:'density',lab:'Conservation Laws',name:'Density of an unknown liquid',
+  how:['Trigger: "density of acetone using the average mass and the average (calibrated) volume".','ρ = m ÷ V, using the AVERAGES.','Why the calibrated volume: the pipet does not deliver exactly 5.000 mL; the water calibration tells you what it really delivers.'],
+  trap:'Using 5.000 mL instead of the calibrated volume, or using one trial instead of the average.',
+  make(){const m=R(3.850,3.960,3),V=R(4.990,5.012,3);return{q:`The average mass of 5 mL of acetone is ${fx(m,3)} g, and the calibrated pipet volume is ${fx(V,3)} mL. Density of acetone (g/mL)?`,a:m/V,d:4,u:'g/mL',s:[`ρ = m ÷ V = ${fx(m,3)} ÷ ${fx(V,3)} = ${fx(m/V,4)} g/mL.`,`Check: acetone is less dense than water, so the answer is under 1. ✓`]}}},
+ {k:'stdev',lab:'Conservation Laws',name:'Mean, deviation, standard deviation',
+  how:['Trigger: "precision", "deviation", "standard deviation" of repeated trials.','Mean = sum ÷ n.','Deviation = each value − mean (keep the sign).','s = √[ (sum of squared deviations) ÷ (n − 1) ].','Why n − 1: with a sample, one degree of freedom is used up computing the mean. Small s means precise.'],
+  trap:'Dividing by n instead of n − 1, or forgetting to square the deviations (they would add to about 0).',
+  make(){const v=Array.from({length:5},()=>R(4.970,5.040,3)),mean=v.reduce((a,b)=>a+b)/5,dv=v.map(x=>x-mean),ss=dv.reduce((a,b)=>a+b*b,0),s=Math.sqrt(ss/4);
+   return{q:`Five pipet volumes (mL): ${v.map(x=>fx(x,3)).join(', ')}. What is the standard deviation (mL)?`,a:s,d:4,u:'mL',s:[`Mean = (${v.map(x=>fx(x,3)).join(' + ')}) ÷ 5 = ${fx(mean,4)} mL.`,`Deviations (x − mean): ${dv.map(x=>fx(x,4)).join(', ')}.`,`Square each and add: ${fx(ss,7)}.`,`Divide by n − 1 = 4: ${fx(ss/4,7)}. Square root: s = ${fx(s,4)} mL.`]}}},
+ {k:'rel',lab:'Gas Laws',name:'Which relationship? (R²)',
+  how:['Trigger: three plots (P, 1/P, log P) with R² values, "which plot is most linear".','Pick the R² closest to 1.','P vs x is linear → directly proportional (P = kx). 1/P vs x is linear → inversely proportional (PV = k). log P vs x → logarithmic.','Why: if 1/P = kV is a straight line, then P = 1/(kV), which is the inverse.'],
+  trap:'Choosing P vs V because the graph "goes down". Decreasing does not mean inverse; only the R² comparison decides.',
+  make(){const x=pk(['V','T']),best=pk([0,1,2]),r=[0,1,2].map(i=>i===best?R(0.990,0.9999,4):R(0.800,0.975,3)),nm=[`P vs ${x}`,`1/P vs ${x}`,`log P vs ${x}`],o=['Directly proportional','Inversely proportional','Logarithmically proportional'];
+   return{q:`R² values: ${nm.map((n,i)=>`${n} = ${r[i]}`).join('; ')}. What is the relationship between P and ${x}?`,o,a:best,s:[`Highest R² is ${nm[best]} (${r[best]}), so that plot is the most linear.`,`${['P vs x linear means P = kx: directly proportional.','1/P vs x linear means 1/P = kx, so P = 1/(kx): inversely proportional.','log P vs x linear means logarithmic.'][best]}`]}}},
+ {k:'boyle',lab:'Gas Laws',name:'Boyle: predict P at a new V',
+  how:['Trigger: temperature constant, the volume changes, find the new pressure. Or "use your k".','P₁V₁ = P₂V₂ = k, so P₂ = P₁V₁ ÷ V₂ (or P = k ÷ V).','Why: at constant T and n, squeezing the gas into less room means more wall collisions, so a higher P.','Volume units only need to match each other (mL and mL is fine).'],
+  trap:'Multiplying by V₂. Sanity check: smaller V must give bigger P.',
+  make(){const V1=pk([8.0,10.0,12.0,15.0]),P1=R(80,140,1),V2=pk([5.0,6.0,18.0,20.0,25.0,45.0]),a=P1*V1/V2;return{q:`A trapped gas reads ${fx(P1,1)} kPa at ${fx(V1,1)} mL. At constant temperature, what is P at ${fx(V2,1)} mL (kPa)?`,a,d:1,u:'kPa',s:[`k = P₁V₁ = ${fx(P1,1)} × ${fx(V1,1)} = ${fx(P1*V1,1)} kPa·mL.`,`P₂ = k ÷ V₂ = ${fx(P1*V1,1)} ÷ ${fx(V2,1)} = ${fx(a,1)} kPa.`,`Check: V went ${V2<V1?'down, so P should go up':'up, so P should go down'}. ✓`]}}},
+ {k:'gay',lab:'Gas Laws',name:'Pressure vs temperature (constant V)',
+  how:['Trigger: sealed flask (constant V and n), the temperature changes, find P.','Convert BOTH temperatures to kelvin: K = °C + 273.15.','P₁/T₁ = P₂/T₂, so P₂ = P₁ × T₂ ÷ T₁.','Why kelvin: pressure is proportional to absolute temperature. 0 °C is not "zero energy", so °C ratios give nonsense.'],
+  trap:'Using °C. Doubling from 10 °C to 20 °C does NOT double the pressure.',
+  make(){const P1=R(95,102,2),T1=R(20,25,1),T2=pk([0.0,4.0,40.0,60.0,80.0,100.0]),a=P1*(T2+273.15)/(T1+273.15);return{q:`A sealed flask of air reads ${fx(P1,2)} kPa at ${fx(T1,1)} °C. What does it read at ${fx(T2,1)} °C (kPa)?`,a,d:2,u:'kPa',s:[`T₁ = ${fx(T1,1)} + 273.15 = ${fx(T1+273.15,2)} K; T₂ = ${fx(T2,1)} + 273.15 = ${fx(T2+273.15,2)} K.`,`P₂ = ${fx(P1,2)} × ${fx(T2+273.15,2)} ÷ ${fx(T1+273.15,2)} = ${fx(a,2)} kPa.`,`Check: hotter means higher P. ✓`]}}},
+ {k:'abszero',lab:'Gas Laws',name:'Absolute zero from a graph + % error',
+  how:['Trigger: plot of T(°C) vs P, "extrapolate", "absolute zero".','The y-intercept b in y = mx + b is your absolute zero, because it is the temperature where P = 0.','% error = |experimental − accepted| ÷ |accepted| × 100, with accepted = −273.15 °C.'],
+  trap:'Reading the slope instead of the intercept, or dividing by your experimental value.',
+  make(){const m=R(2.5,4.2,4),b=pk([R(-335,-282,1),R(-264,-235,1)]),a=Math.abs(b+273.15)/273.15*100;return{q:`A plot of T(°C) vs P(kPa) gives y = ${m}x ${b<0?'−':'+'} ${fx(Math.abs(b),1)}. What is the % error in your absolute zero?`,a,d:2,u:'%',s:[`Absolute zero = y-intercept = ${fx(b,1)} °C (where P = 0).`,`% error = |${fx(b,1)} − (−273.15)| ÷ 273.15 × 100 = ${fx(Math.abs(b+273.15),2)} ÷ 273.15 × 100 = ${fx(a,2)}%.`]}}},
+ {k:'beerc',lab:"Beer's Law",name:'Unknown concentration from a calibration line',
+  how:['Trigger: "calibration curve", a trendline y = mx, "unknown" absorbance.','y is absorbance, x is concentration. Solve x = y ÷ m.','Why: Beer’s law A = εbc is a straight line through the origin, with slope εb.'],
+  trap:'Multiplying A by the slope. Check that the answer sits between the standards you measured.',
+  make(){const m=R(11,16,2),A=R(0.150,1.300,3),a=A/m;return{q:`A calibration line is y = ${fx(m,2)}x (y = absorbance, x = M). An unknown reads A = ${fx(A,3)}. Concentration (M)?`,a,d:4,u:'M',s:[`Plug A in for y: ${fx(A,3)} = ${fx(m,2)} × c.`,`c = ${fx(A,3)} ÷ ${fx(m,2)} = ${fx(a,4)} M.`]}}},
+ {k:'beereps',lab:"Beer's Law",name:'Molar absorptivity ε',
+  how:['Trigger: "molar absorptivity", given A, c and the path length.','A = εbc, so ε = A ÷ (b × c).','Units: M⁻¹cm⁻¹ (b in cm, c in M). The cuvette path length is 1.00 cm unless told otherwise.','Shortcut: the slope of an A vs c line equals εb.'],
+  trap:'Forgetting b, or putting c in mM.',
+  make(){const A=R(0.200,1.200,3),c=R(0.0200,0.0900,4),b=pk([1.00,1.00,2.00]),a=A/(b*c);return{q:`A solution of ${fx(c,4)} M has A = ${fx(A,3)} in a ${fx(b,2)} cm cuvette. Molar absorptivity ε (M⁻¹cm⁻¹)?`,a,d:1,u:'M⁻¹cm⁻¹',s:[`ε = A ÷ (b × c) = ${fx(A,3)} ÷ (${fx(b,2)} × ${fx(c,4)}) = ${fx(a,1)} M⁻¹cm⁻¹.`]}}},
+ {k:'beerexp',lab:"Beer's Law",name:'Expected absorbance + % error',
+  how:['Trigger: "using the trendline, determine the expected absorbance", then "% error".','Expected A = slope × c.','% error = |measured − expected| ÷ expected × 100. The expected (theoretical) value goes on the bottom.'],
+  trap:'Dividing by the measured value (it turns a 4.4% error into 4.6%).',
+  make(){const m=R(12,15,2),c=R(0.0300,0.0700,4),e=m*c,meas=+(e*(1+pk([-1,1])*R(0.02,0.09,3))).toFixed(3),a=Math.abs(meas-e)/e*100;return{q:`Trendline y = ${fx(m,2)}x. Your sample is ${fx(c,4)} M and measured A = ${fx(meas,3)}. % error vs the expected absorbance?`,a,d:1,u:'%',s:[`Expected A = ${fx(m,2)} × ${fx(c,4)} = ${fx(e,3)}.`,`% error = |${fx(meas,3)} − ${fx(e,3)}| ÷ ${fx(e,3)} × 100 = ${fx(a,1)}%.`]}}},
+ {k:'molarity',lab:"Beer's Law",name:'Molarity from grams of a hydrate',
+  how:['Trigger: "g of CuSO₄·5H₂O dissolved to make ___ mL".','mol = g ÷ molar mass (use 249.68 g/mol: the 5 H₂O are part of the crystals you weighed).','Convert mL to L (÷ 1000). M = mol ÷ L.'],
+  trap:'Using 159.61 g/mol (anhydrous CuSO₄), or leaving the volume in mL.',
+  make(){const g=R(0.2000,0.4500,4),V=pk([25.00,50.00,100.0]),mol=g/249.68,a=mol/(V/1000);return{q:`${fx(g,4)} g of CuSO₄·5H₂O (249.68 g/mol) is dissolved to make ${fx(V,2)} mL of solution. Molarity (M)?`,a,d:4,u:'M',s:[`mol = ${fx(g,4)} ÷ 249.68 = ${fx(mol,7)} mol.`,`V = ${fx(V,2)} mL ÷ 1000 = ${fx(V/1000,5)} L.`,`M = ${fx(mol,7)} ÷ ${fx(V/1000,5)} = ${fx(a,4)} M.`]}}},
+ {k:'dil',lab:"Beer's Law",name:'Dilution',
+  how:['Trigger: "___ mL of stock diluted to ___ mL", "50% dilution".','M₁V₁ = M₂V₂, so M₂ = M₁V₁ ÷ V₂ (V₂ is the TOTAL final volume).','Why: adding solvent doesn’t change the moles of solute, only how spread out they are.'],
+  trap:'Using the volume of water added as V₂ instead of the final total volume.',
+  make(){const M1=pk([0.1000,0.2000,0.0500]),V1=pk([5.00,10.00,12.50,20.00]),V2=pk([25.00,50.00,100.00]),a=M1*V1/V2;return{q:`${fx(V1,2)} mL of ${fx(M1,4)} M CuSO₄ is diluted to a total of ${fx(V2,2)} mL. New concentration (M)?`,a,d:5,u:'M',s:[`M₂ = M₁V₁ ÷ V₂ = ${fx(M1,4)} × ${fx(V1,2)} ÷ ${fx(V2,2)} = ${fx(a,5)} M.`,`Check: dilution always gives a smaller M. ✓`]}}},
+ {k:'vapor',lab:'Intermolecular Forces',name:'Vapor pressure with air correction',
+  how:['Trigger: sealed flask with liquid in a water bath, "measured pressure", "vapor pressure".','The sensor reads air + vapor (Dalton). First find the air pressure at the bath temperature: P(air) = P(atm) × T(bath) ÷ T(room), both in K.','Then P(vapor) = P(measured) − P(air).','Why the correction: the flask was sealed at room temperature, so the trapped air itself changes pressure with temperature (Gay-Lussac).'],
+  trap:'Subtracting atmospheric pressure directly without correcting it for temperature, or using °C.',
+  make(){const Pa=R(98,101.5,2),Tr=R(20,24,1),Tb=R(pk([2,13,31]),pk([4,15,34]),1),vp=R(3,25,2),air=Pa*(Tb+273.15)/(Tr+273.15),meas=+(air+vp).toFixed(2),a=meas-air;
+   return{q:`Room: ${fx(Pa,2)} kPa at ${fx(Tr,1)} °C. The sealed flask with an alcohol, in a ${fx(Tb,1)} °C bath, reads ${fx(meas,2)} kPa. Vapor pressure of the alcohol (kPa)?`,a,d:2,u:'kPa',s:[`To kelvin: T(room) = ${fx(Tr+273.15,2)} K, T(bath) = ${fx(Tb+273.15,2)} K.`,`P(air) = ${fx(Pa,2)} × ${fx(Tb+273.15,2)} ÷ ${fx(Tr+273.15,2)} = ${fx(air,2)} kPa.`,`P(vapor) = ${fx(meas,2)} − ${fx(air,2)} = ${fx(a,2)} kPa.`,`Check: a negative answer means the data is bad (like a methanol reading at 2.67 °C).`]}}},
+ {k:'imf',lab:'Intermolecular Forces',name:'Rank liquids by IMF, ΔT, vapor pressure',
+  how:['First, list the IMF for each: an alcohol (–OH) has H-bonding + dipole + dispersion; an alkane has dispersion only.','Same family: the longer chain (higher MW) has stronger dispersion, so stronger IMF.','Similar MW but different family: the one that H-bonds has stronger IMF.','Stronger IMF → slower evaporation → SMALLER ΔT, LOWER vapor pressure, HIGHER boiling point.'],
+  trap:'Thinking a bigger ΔT means stronger forces. It is the opposite: a big ΔT means fast evaporation and weak IMF.',
+  make(){let A,B;if(Math.random()<0.25){A=LIQ[4];B=LIQ[3]}else{const fam=pk(['alc','alk']),L=LIQ.filter(l=>l[1]===fam);A=pk(L);do{B=pk(L)}while(B===A)}
+   const strong=(A[1]!==B[1])?(A[1]==='alc'?A:B):(A[3]>B[3]?A:B),weak=strong===A?B:A,ask=pk(['larger ΔT when it evaporates','higher vapor pressure','stronger intermolecular forces','higher boiling point']),wantStrong=ask.startsWith('stronger')||ask.startsWith('higher boiling'),ans=wantStrong?strong:weak;
+   const why=A[1]!==B[1]?`${A[0]} and ${B[0]} have nearly the same molar mass, but only the alcohol (1-butanol) can hydrogen-bond, so its IMF are stronger.`:`Both are ${A[1]==='alc'?'alcohols (both H-bond)':'alkanes (dispersion only)'}; ${strong[0]} has the longer chain (${strong[2]} vs ${weak[2]} g/mol), so stronger dispersion forces.`;
+   const o=[A[0],B[0]];return{q:`Which has the ${ask}: ${A[0]} or ${B[0]}?`,o,a:o.indexOf(ans[0]),s:[why,`Stronger IMF: ${strong[0]}. Weaker IMF: ${weak[0]}.`,`${wantStrong?'Stronger IMF give stronger attraction and a higher boiling point.':'Weaker IMF mean faster evaporation, so a bigger ΔT and a higher vapor pressure.'} Answer: ${ans[0]}.`]}}},
+ {k:'vsepr',lab:'Atoms to Molecules',name:'Shape and polarity (VSEPR)',
+  how:['Draw the Lewis structure; count electron regions on the central atom = bonded atoms + lone pairs (a double/triple bond counts as 1).','Regions give the electron geometry: 2 linear, 3 trigonal planar, 4 tetrahedral, 5 trigonal bipyramidal, 6 octahedral.','The shape name only describes atoms: 4 regions with 1 lone pair = trigonal pyramidal, with 2 = bent. 5 regions: 1 lone pair = seesaw, 2 = T-shaped, 3 = linear. 6 regions: 1 = square pyramidal, 2 = square planar.','Polar if the polar bonds do not cancel: lone pairs on the central atom usually make it polar, except in symmetric cases (XeF₂, XeF₄). Mixed outer atoms (CH₂Cl₂) also make it polar.'],
+  trap:'Naming the shape from the electron geometry (calling H₂O "tetrahedral"), or calling XeF₄ polar because it has lone pairs.',
+  make(){const m=pk(MOL),t=x=>`${x[3]}, ${x[4]?'polar':'nonpolar'}`,c=t(m),pool=[...new Set([`${m[3]}, ${m[4]?'nonpolar':'polar'}`,...MOL.map(t)])].filter(x=>x!==c),o=shuf([c,...shuf(pool).slice(0,3)]);
+   return{q:`${m[0]}: what are its molecular geometry and polarity?`,o,a:o.indexOf(c),s:[`Central atom: ${m[1]} bonded atoms + ${m[2]} lone pair(s) = ${m[1]+m[2]} regions, so the electron geometry is ${EG[m[1]+m[2]]}.`,`${m[2]?`With ${m[2]} lone pair(s), the shape is ${m[3]}.`:`No lone pairs, so the shape is also ${m[3]}.`}`,`${m[4]?'The bond dipoles do not cancel, so it is polar.':'The arrangement is symmetric and the bond dipoles cancel, so it is nonpolar.'}`]}}}
+];
+document.getElementById('methcards').innerHTML=GEN.map(g=>`<article class="card"><small style="color:var(--mut)">${g.lab}</small><h3>${g.name}</h3><ol>${g.how.map(h=>`<li>${h}</li>`).join('')}</ol><div class="note"><b>Trap:</b> ${g.trap}</div></article>`).join('');
+const dsel=document.getElementById('dsel');dsel.innerHTML='<option value="mix">Mixed (all types)</option>'+GEN.map(g=>`<option value="${g.k}">${g.lab}: ${g.name}</option>`).join('');
+let cur,dok=0,dtot=0,dlock=false;
+function dnew(){const g=dsel.value==='mix'?pk(GEN):GEN.find(x=>x.k===dsel.value);cur=g.make();cur.g=g;dlock=false;
+ document.getElementById('dlab').textContent=g.lab+' · '+g.name;document.getElementById('dq').textContent=cur.q;document.getElementById('dfb').textContent='';
+ document.getElementById('dinput').innerHTML=cur.o?`<div class="opts" id="dopts">${cur.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`:`<div class="dbar"><input id="dans" inputmode="decimal" placeholder="Answer${cur.u?' ('+cur.u+')':''}" autocomplete="off"><button class="big" id="dcheck">Check</button></div>`;
+ const sol=document.getElementById('dsol');sol.classList.remove('on');sol.innerHTML=`<b>Worked solution</b><ol>${cur.s.map(x=>`<li>${x}</li>`).join('')}</ol>${cur.o?'':`<p><b>Answer: ${fx(cur.a,cur.d)} ${cur.u}</b></p>`}`;}
+function dmark(ok){if(dlock)return;dlock=true;dtot++;if(ok)dok++;document.getElementById('dscore').textContent=`${dok} / ${dtot}`;const fb=document.getElementById('dfb');fb.innerHTML=ok?'<b style="color:var(--ok)">Correct.</b> Read the solution anyway to confirm your reasoning.':`<b style="color:var(--red)">Not quite.</b> Work through the solution below, then try a new one of the same type.`;document.getElementById('dsol').classList.add('on');}
+document.getElementById('dinput').addEventListener('click',e=>{const b=e.target.closest('#dopts button');if(b&&!dlock){const i=+b.dataset.i;b.classList.add(i===cur.a?'right':'wrong');document.querySelector(`#dopts [data-i="${cur.a}"]`).classList.add('right');dmark(i===cur.a)}
+ if(e.target.id==='dcheck'){const v=parseFloat((document.getElementById('dans').value||'').replace(/,/g,''));dmark(isFinite(v)&&Math.abs(v-cur.a)<=Math.abs(cur.a)*0.015)}});
+document.getElementById('dinput').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dans')document.getElementById('dcheck').click()});
+document.getElementById('dshow').addEventListener('click',()=>document.getElementById('dsol').classList.add('on'));
+document.getElementById('dnext').addEventListener('click',dnew);dsel.addEventListener('change',dnew);dnew();
+function makeExam(){const g=k=>GEN.find(x=>x.k===k).make(),num=(p,k)=>{const r=g(k);return{p,q:r.q,n:r.a,e:r.s.join(' ')+` Answer: ${fx(r.a,r.d)} ${r.u}.`}},mc=(p,k)=>{const r=g(k);return{p,q:r.q,o:r.o,a:r.a,e:r.s.join(' ')}};
+ return[Q0[0],num(5,pk(['vol','massdiff','stdev'])),num(5,pk(['density','dil'])),Q0[3],mc(5,'rel'),num(5,pk(['abszero','gay','boyle'])),num(5,pk(['beerc','beereps','beerexp','molarity'])),num(5,'vapor'),mc(5,'vsepr'),mc(5,'imf')]}
+let Q=[];
+const Q0=[
+ {p:4,q:'Which piece of equipment delivers 5.00 mL most accurately?',img:G[4].s,o:['Graduated cylinder','Beaker','Volumetric pipet','Erlenmeyer flask'],a:2,e:'A volumetric pipet delivers its volume within 0.01 mL. The picture is a volumetric pipet.'},
+ {p:5,q:'A 5 mL pipet delivers 4.982 g of water at 22 °C, where ρ(water) = 0.9978 g/mL. What volume did it deliver (mL)?',n:4.993,e:'V = m ÷ ρ = 4.982 ÷ 0.9978 = 4.993 mL.'},
+ {p:5,q:'The average mass of acetone delivered is 3.902 g and the calibrated pipet volume is 5.001 mL. Density of acetone (g/mL)?',n:0.7802,e:'ρ = m ÷ V = 3.902 ÷ 5.001 = 0.7802 g/mL.'},
+ {p:4,q:'5.0 mL water + 5.0 mL acetone gives 9.6 mL, and the mass equals the sum of the two masses. Which conclusion is correct?',o:['Mass and volume are both conserved','Mass is conserved, volume is not: the molecules pack more tightly','Volume is conserved, mass is not','Neither is conserved; acetone evaporated'],a:1,e:'Mass is always conserved. Acetone and water hydrogen-bond and pack together, so the volume shrinks.'},
+ {p:5,q:'R² values: P vs V = 0.906, 1/P vs V = 0.9997, log P vs V = 0.977. What is the relationship?',o:['P directly proportional to V','P inversely proportional to V','P logarithmically proportional to V','No relationship'],a:1,e:'The most linear plot (highest R²) is 1/P vs V, so P ∝ 1/V: inversely proportional (Boyle\'s law).'},
+ {p:5,q:'A T(°C) vs P plot gives y = 3.21x − 290.5. Percent error in absolute zero (%)?',n:6.35,e:'|−290.5 − (−273.15)| ÷ 273.15 × 100 = 17.35 ÷ 273.15 × 100 = 6.35%.'},
+ {p:5,q:'A Beer\'s law calibration line is A = 13.74c (c in M). An unknown reads A = 0.412. Concentration (M)?',n:0.0300,e:'c = A ÷ slope = 0.412 ÷ 13.74 = 0.0300 M.'},
+ {p:5,q:'Atmospheric pressure is 99.50 kPa at room temperature 295.0 K. The sealed flask with methanol is placed in a 303.0 K bath and reads 118.20 kPa. Vapor pressure of methanol (kPa)?',n:16.00,e:'Air: 99.50 × 303.0 ÷ 295.0 = 102.20 kPa. Vapor: 118.20 − 102.20 = 16.00 kPa.'},
+ {p:5,q:'SF₄: what are its molecular geometry and polarity?',o:['Tetrahedral, nonpolar','Seesaw, polar','Square planar, nonpolar','Trigonal pyramidal, polar'],a:1,e:'4 bonded atoms + 1 lone pair = seesaw. The lone pair makes it asymmetric, so it\'s polar. S has an expanded octet (10 e⁻).'},
+ {p:5,q:'Which liquid would show the SMALLEST temperature drop (ΔT) as it evaporates?',o:['Methanol','n-Pentane','1-Butanol','n-Hexane'],a:2,e:'1-Butanol has hydrogen bonding plus the longest chain of the alcohols: the strongest IMF, the slowest evaporation, the smallest ΔT.'}
+];
+const ex=document.getElementById('ex'),res=document.getElementById('result');let tm,left;
+function build(){Q=makeExam();ex.className='';ex.innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><h4>${i+1}. ${q.q} <span>(${q.p} pts)</span></h4>${q.img?svg(q.img):''}${q.o?q.o.map((o,j)=>`<label><input type="radio" name="a${i}" value="${j}"> ${o}</label>`).join(''):`<input type="text" inputmode="decimal" name="a${i}" placeholder="Your answer" autocomplete="off">`}<div class="res"></div></div>`).join('')+'<button class="big" type="submit">Submit and grade</button>';}
+function tick(){left--;const m=Math.floor(left/60),s=left%60;document.getElementById('timer').textContent=`${m}:${String(s).padStart(2,'0')}`;if(left<=0){clearInterval(tm);grade()}}
+document.getElementById('start').addEventListener('click',()=>{build();ex.hidden=false;res.innerHTML='';left=1200;clearInterval(tm);tm=setInterval(tick,1000);document.getElementById('start').textContent='Restart exam';});
+function grade(){clearInterval(tm);let pts=0;Q.forEach((q,i)=>{const box=document.getElementById('q'+i);let ok=false,v;
+ if(q.o){const c=ex.querySelector(`input[name=a${i}]:checked`);ok=c&&+c.value===q.a}else{v=parseFloat((ex.querySelector(`[name=a${i}]`).value||'').replace(/,/g,''));ok=isFinite(v)&&Math.abs(v-q.n)<=Math.abs(q.n)*0.015}
+ if(ok)pts+=q.p;box.classList.add(ok?'good':'bad');const r=box.querySelector('.res');r.innerHTML=`<b style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'Correct':'Not quite'}.</b> ${q.e}`;});
+ ex.classList.add('graded');let best=0;try{best=+(localStorage.getItem('labbest')||0);if(pts>best)localStorage.setItem('labbest',pts)}catch(e){}
+ res.innerHTML=`<div class="card"><div class="total">${pts} / 48</div><p>${Math.round(pts/48*100)}%. ${pts>=43?'Exam-ready.':pts>=34?'Close. Review the red ones, then retake.':'Go back to the Experiments tab for the labs you missed, then retake.'} Best so far: ${Math.max(best,pts)} / 48.</p></div>`;res.scrollIntoView({behavior:'smooth'});}
+ex.addEventListener('submit',e=>{e.preventDefault();grade()});
+}
+</script>
+</body>
+</html>

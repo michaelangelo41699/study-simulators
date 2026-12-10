@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Study Simulators</title>
-<meta name="description" content="Practice exams with new versions, case-by-case drilling, hints and timed simulations for Calculus I, ENGR 102 and CHEM 1309.">
+<meta name="description" content="Practice exams with new versions, case-by-case drilling, hints and timed simulations for Calculus I, ENGR 102, CHEM 1309 and the CHEM 1109 lab final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-:root{--bg:#f4f5f2;--card:#ffffff;--fg:#1b1f1a;--muted:#5d665b;--line:#d9ddd4;--accent:#3b5bdb;--calc:#c2410c;--engr:#0f766e;--chem:#3b5bdb;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121512;--card:#1b1f1b;--fg:#e7ebe5;--muted:#9aa597;--line:#2d332c;--accent:#8ea6ff;--calc:#fb923c;--engr:#2dd4bf;--chem:#8ea6ff;color-scheme:dark}}
+:root{--bg:#f4f5f2;--card:#ffffff;--fg:#1b1f1a;--muted:#5d665b;--line:#d9ddd4;--accent:#3b5bdb;--calc:#c2410c;--engr:#0f766e;--chem:#3b5bdb;--lab:#b42318;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121512;--card:#1b1f1b;--fg:#e7ebe5;--muted:#9aa597;--line:#2d332c;--accent:#8ea6ff;--calc:#fb923c;--engr:#2dd4bf;--chem:#8ea6ff;--lab:#ff8a80;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:900px;margin:0 auto;padding-block:48px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
 h1{font-size:2rem;margin:0;letter-spacing:-.02em;text-wrap:balance}
 .lead{color:var(--muted);margin:8px 0 0;max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 a.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:18px;color:inherit;text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
 a.card:hover{border-color:var(--c);transform:translateY(-2px)}
 a.card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
@@ -59,6 +59,13 @@ footer{color:var(--muted);font-size:.85rem}
       <ul><li>53 question types, about 130 cases</li><li>Slip catcher names the exact mistake</li><li>Simulator, speed drills, copy results</li></ul>
       <span class="go">Open →</span>
     </a>
+    <a class="card" href="chem-lab/" style="--c:var(--lab)">
+      <span class="course">CHEM 1109 · Gen Chem Lab</span>
+      <h2>Lab Final Practice</h2>
+      <p>Five experiments: conservation laws, gas laws, Beer’s law, Lewis structures and VSEPR, intermolecular forces.</p>
+      <ul><li>Name-that-glassware drill with drawn equipment</li><li>Every equation solved for each unknown</li><li>Timed 48-point exam, new numbers each time</li></ul>
+      <span class="go">Open →</span>
+    </a>
   </div>
 
   <section class="how">
@@ -70,7 +77,7 @@ footer{color:var(--muted);font-size:.85rem}
     </ol>
   </section>
 
-  <footer>By Michael Gonzalez.</footer>
+  <footer>By <a href="https://michaelangelo41699.github.io/#projects/study-simulators" style="color:inherit">Michael Gonzalez</a>. Built for my classmates.</footer>
 </div>
 </body>
 </html>
