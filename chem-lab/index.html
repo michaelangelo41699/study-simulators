@@ -139,7 +139,20 @@ code,.f{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:
   <h2>Reading the graphs</h2>
   <p>Every graph question asks one of four things: <b>which plot is most linear</b> (highest R²), <b>what the slope means</b>, <b>what the intercept means</b>, or <b>which points are bad</b>.</p>
   <div class="gr" id="graphcards"></div>
+  <h2 style="margin-top:28px">Graph drill</h2>
+  <p>A new graph with new data every time. Read the graph, answer, then check the worked solution: it explains why each step works so you can handle any version of the question.</p>
+  <div class="dbar"><label for="gdsel" style="font-weight:600">Question type</label><select id="gdsel"></select><span class="score" id="gdscore">0 / 0</span></div>
+  <div class="card"><small id="gdlab" style="color:var(--mut)"></small><div class="gfig" id="gdfig"></div><div class="dq" id="gdq"></div><div id="gdin"></div><div class="fb" id="gdfb"></div>
+  <div class="dbar"><button class="btn2" id="gdshow">Show solution</button><button class="big" id="gdnext">New problem</button></div>
+  <div class="dsol" id="gdsol"></div></div>
 </section>
+<style>
+.gfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:10px 0}
+.gfig.one{max-width:520px}
+.gfig figure{margin:0}
+.gfig svg{width:100%;height:auto;background:var(--soft);border-radius:10px}
+.gfig figcaption{font-size:14px;font-weight:600;text-align:center;margin-top:4px}
+</style>
 
 <style>
 .fc{display:grid;gap:10px}
@@ -242,11 +255,15 @@ const LABS=[
 ];
 document.getElementById('labcards').innerHTML=LABS.map(l=>`<article class="card lab"><h3>${l.t}</h3><span class="tag">${l.g}</span><div class="eq">${l.eq.map(e=>`<span>${e}</span>`).join('')}</div><ul>${l.p.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>${l.d}</b></p><div class="note"><b>Watch for:</b> ${l.w}</div></article>`).join('');
 
-function plot(pts,opt){const W=320,H=210,m=34;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=opt.x0??Math.min(...xs),x1=opt.x1??Math.max(...xs),y0=opt.y0??Math.min(...ys),y1=opt.y1??Math.max(...ys);
+function plot(pts,opt){const W=320,H=210,m=34;const all=pts.concat(opt.s2||[]),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);const x0=opt.x0??Math.min(...xs),x1=opt.x1??Math.max(...xs),y0=opt.y0??Math.min(...ys),y1=opt.y1??Math.max(...ys);
  const X=x=>m+(x-x0)/(x1-x0)*(W-m-12),Y=y=>H-m+6-(y-y0)/(y1-y0)*(H-m-14);
  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.title}"><g stroke="var(--mut)" stroke-width="1"><line x1="${m}" y1="${H-m+6}" x2="${W-8}" y2="${H-m+6}"/><line x1="${m}" y1="8" x2="${m}" y2="${H-m+6}"/></g>`;
  if(opt.line)s+=`<line x1="${X(opt.line[0][0])}" y1="${Y(opt.line[0][1])}" x2="${X(opt.line[1][0])}" y2="${Y(opt.line[1][1])}" stroke="var(--red)" stroke-width="2"/>`;
+ if(opt.join){const pl=(a,c)=>`<polyline points="${a.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="1.5"/>`;s+=pl(pts,'var(--blue)');if(opt.s2)s+=pl(opt.s2,'var(--red)')}
  s+=pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--blue)"/>`).join('');
+ if(opt.s2)s+=opt.s2.map(p=>`<rect x="${X(p[0])-4}" y="${Y(p[1])-4}" width="8" height="8" fill="var(--red)"/>`).join('');
+ if(opt.labels)s+=pts.map((p,i)=>`<text x="${X(p[0])+6}" y="${Y(p[1])-7}" font-size="13" font-weight="700" fill="var(--ink)">${opt.labels[i]}</text>`).join('');
+ if(opt.eq)s+=`<text x="${m+8}" y="22" font-size="13" font-weight="600" fill="var(--red)">${opt.eq}</text>`;
  s+=`<text x="${(W+m)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--ink)">${opt.xl}</text><text x="12" y="${(H-m)/2}" font-size="12" fill="var(--ink)" transform="rotate(-90 12 ${(H-m)/2})" text-anchor="middle">${opt.yl}</text>`;
  if(opt.mark)s+=`<text x="${X(opt.mark[0])+6}" y="${Y(opt.mark[1])-4}" font-size="12" fill="var(--red)">${opt.mark[2]}</text>`;
  return s+'</svg>'}
@@ -444,6 +461,92 @@ document.getElementById('dinput').addEventListener('click',e=>{const b=e.target.
 document.getElementById('dinput').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dans')document.getElementById('dcheck').click()});
 document.getElementById('dshow').addEventListener('click',()=>document.getElementById('dsol').classList.add('on'));
 document.getElementById('dnext').addEventListener('click',dnew);dsel.addEventListener('change',dnew);dnew();
+
+/* ---- Graph drill: every question draws a new graph from random data.
+   Answers are computed from the rounded numbers shown on screen, so a student working from the graph gets the same result. ---- */
+const nz=(x,f)=>x*(1+(Math.random()*2-1)*f),sg=(x,n)=>+Number(x).toPrecision(n),LET='ABCDEF',sgn=b=>b<0?'−':'+',eqTxt=(m,b)=>`y = ${m}x ${sgn(b)} ${Math.abs(b)}`;
+function fit(p,zero){const n=p.length;let sx=0,sy=0,sxy=0,sxx=0;p.forEach(([x,y])=>{sx+=x;sy+=y;sxy+=x*y;sxx+=x*x});
+ const m=zero?sxy/sxx:(n*sxy-sx*sy)/(n*sxx-sx*sx),b=zero?0:(sy-m*sx)/n,my=sy/n;let ssr=0,sst=0;
+ p.forEach(([x,y])=>{ssr+=(y-(m*x+b))**2;sst+=(y-my)**2});return{m,b,r2:1-ssr/sst}}
+function beerSet(){const eps=R(10,16,2),b=pk([1,1,1,2]),C0=R(0.0800,0.1200,4),cs=[0.125,0.25,0.5,1].map(f=>f*C0),pts=cs.map(c=>[c,nz(eps*b*c,0.015)]),m=+fit(pts,true).m.toFixed(2),xe=C0*1.08;
+ return{b,C0,cs,m,svg:plot(pts,{x0:0,y0:0,x1:xe,y1:Math.max(...pts.map(p=>p[1]))*1.15,xl:'Concentration (M)',yl:'Absorbance',title:'Beer\'s law calibration line',line:[[0,0],[xe,m*xe]],eq:`y = ${fx(m,2)}x`})}}
+const VP20={'methanol':13.0,'ethanol':5.9,'1-propanol':2.0,'1-butanol':0.6,'n-pentane':57,'n-hexane':16.2,'n-heptane':4.7};
+const GQ=[
+ {k:'lin',name:'Which plot is most linear? (R²)',make(){
+  const kind=pk(['V','V','V','dir','log']);let pts,r,best,sets,xl,v;
+  for(let t=0;t<40;t++){
+   if(kind==='V'){const k=R(950,1300,0);pts=[5.8,7.8,9.8,11.8,13.8,15.8,17.8,19.8].map(x=>[x,nz(k/x,0.012)]);xl='Volume (mL)';v=['P','V']}
+   else if(kind==='dir'){const k=R(2,6,2);pts=[1,2.5,4,5.5,7,8.5,10].map(x=>[x,nz(k*x,0.02)]);xl='x';v=['y','x']}
+   else{const A=R(1.5,4,2),c=R(0.12,0.2,3);pts=[1,2.5,4,5.5,7,8.5,10].map(x=>[x,nz(A*10**(c*x),0.02)]);xl='x';v=['y','x']}
+   sets=[pts,pts.map(p=>[p[0],1/p[1]]),pts.map(p=>[p[0],Math.log10(p[1])])];r=sets.map(s=>+fit(s).r2.toFixed(4));best=r.indexOf(Math.max(...r));
+   if(r.filter(x=>x===r[best]).length===1)break}
+  const nm=[`${v[0]} vs ${v[1]}`,`1/${v[0]} vs ${v[1]}`,`log ${v[0]} vs ${v[1]}`],yl=[v[0],`1/${v[0]}`,`log ${v[0]}`];
+  const figs=sets.map((s,i)=>{const f=fit(s),x0=s[0][0],x1=s[s.length-1][0];return{svg:plot(s,{xl,yl:yl[i],title:nm[i],line:[[x0,f.m*x0+f.b],[x1,f.m*x1+f.b]]}),cap:`${nm[i]} · R² = ${r[i]}`}});
+  const o=[`${v[0]} is directly proportional to ${v[1]}`,`${v[0]} is inversely proportional to ${v[1]}`,`${v[0]} is logarithmically related to ${v[1]}`];
+  return{figs,q:`These three plots come from the same ${kind==='V'?'syringe data (Gas Laws, Part A)':'data set'}. What is the relationship between ${v[0]} and ${v[1]}?`,o,a:best,
+   s:[`Don't judge by whether a graph goes up or down. Compare the R² values: ${nm.map((n,i)=>`${n} = ${r[i]}`).join(', ')}.`,`The highest is ${nm[best]} (R² = ${r[best]}), so that plot is the most linear.`,
+    [`${v[0]} vs ${v[1]} is a straight line, so ${v[0]} = k${v[1]}: directly proportional.`,`1/${v[0]} vs ${v[1]} is a straight line, so 1/${v[0]} = k${v[1]}, which means ${v[0]} = 1/(k${v[1]}): inversely proportional.${kind==='V'?' This is Boyle\'s law, PV = k.':''}`,`log ${v[0]} vs ${v[1]} is a straight line, so ${v[0]} changes by a constant factor for each step in ${v[1]}: logarithmic.`][best]]}}},
+ {k:'slope',name:'What does the slope mean? (Beer\'s law)',make(){
+  const B=beerSet(),ask=pk(['c','c','eps','mean']),q0=`Beer's law calibration line, measured in a ${fx(B.b,2)} cm cuvette.`;
+  if(ask==='c'){const A=+(B.m*R(0.15,0.95,3)*B.C0).toFixed(3),a=A/B.m;return{figs:[{svg:B.svg}],q:`${q0} An unknown reads A = ${fx(A,3)}. What is its concentration (M)?`,a,d:4,u:'M',
+   s:['On an A vs c graph, y is absorbance and x is concentration, so the trendline says A = slope × c.',`Solve for c: c = A ÷ slope = ${fx(A,3)} ÷ ${fx(B.m,2)} = ${fx(a,4)} M.`,`Check: ${fx(a,4)} M sits between the lowest and highest standards (${fx(B.cs[0],4)} to ${fx(B.C0,4)} M). ✓ An answer outside that range usually means you multiplied instead of divided.`]}}
+  if(ask==='eps'){const a=B.m/B.b;return{figs:[{svg:B.svg}],q:`${q0} What is the molar absorptivity ε (M⁻¹cm⁻¹)?`,a,d:2,u:'M⁻¹cm⁻¹',
+   s:['Beer\'s law is A = εbc. Compare it to y = mx: everything multiplying c is the slope, so slope = εb, not ε.',`ε = slope ÷ b = ${fx(B.m,2)} ÷ ${fx(B.b,2)} = ${fx(a,2)} M⁻¹cm⁻¹.`,B.b===1?'Here b = 1.00 cm, so the slope and ε are the same number. That only works because b = 1.':'Here b = 2.00 cm. Reading the slope as ε would make your answer twice too big.']}}
+  const c='εb (molar absorptivity × path length)',o=shuf([c,'ε only, whatever the cuvette','The concentration of the unknown','The absorbance of the blank']);
+  return{figs:[{svg:B.svg}],q:`${q0} What does the slope of this line represent?`,o,a:o.indexOf(c),s:['Beer\'s law A = εbc has the same form as y = mx, with y = A and x = c.','Everything multiplying c is the slope: m = εb. It equals ε only when b = 1 cm.','The blank (pure solvent) is the point (0, 0). That is why the line is forced through the origin; it is not the slope.']}}},
+ {k:'int',name:'What does the intercept mean? (absolute zero)',make(){
+  const bt=pk([R(-335,-285,1),R(-262,-238,1)]),mm=R(2.6,4.0,3),pts=[0,20,40,60,80,95].map(t=>{t+=R(-1,1,1);return[(t-bt)/mm+R(-0.4,0.4,2),t]}),f=fit(pts),m4=+f.m.toFixed(4),b2=+f.b.toFixed(2),x1=Math.max(...pts.map(p=>p[0]))*1.05;
+  const svgS=plot(pts,{x0:0,x1,y0:Math.min(b2,-280)-30,y1:115,xl:'Pressure (kPa)',yl:'T (°C)',title:'Temperature vs pressure, extrapolated to P = 0',line:[[0,b2],[x1,m4*x1+b2]],eq:eqTxt(m4,b2),mark:[0,b2,'← y-intercept (P = 0)']});
+  if(Math.random()<0.6){const a=Math.abs(b2+273.15)/273.15*100;return{figs:[{svg:svgS}],q:'Gas Laws Part B: T(°C) is plotted against P(kPa) and the line is extended to P = 0. What is the % error in your experimental absolute zero?',a,d:2,u:'%',
+   s:['On a T(°C) vs P graph, the y-intercept is the temperature where P = 0. A gas with zero pressure has stopped moving, so that temperature is absolute zero.',`From y = mx + b: absolute zero = b = ${fx(b2,2)} °C. The slope, ${m4}, is °C per kPa, a rate, not a temperature.`,`% error = |${fx(b2,2)} − (−273.15)| ÷ 273.15 × 100 = ${fx(Math.abs(b2+273.15),2)} ÷ 273.15 × 100 = ${fx(a,2)}%.`,'The accepted value (−273.15 °C) goes on the bottom.']}}
+  const c='Absolute zero: the temperature where the pressure would be 0',o=shuf([c,'The pressure of the gas at 0 °C','How many °C the temperature changes per kPa','Room temperature when the flask was sealed']);
+  return{figs:[{svg:svgS}],q:'In this graph (T in °C on y, P in kPa on x), what does the y-intercept represent?',o,a:o.indexOf(c),s:['In y = mx + b, the intercept b is the value of y when x = 0.','Here y is T(°C) and x is P, so b is the temperature at P = 0: absolute zero.','"°C per kPa" describes the slope. It is a rate, not a temperature.','Trap: if the axes were swapped (P on y, T on x), the intercept would be the pressure at 0 °C instead. Always check which variable is on which axis first.']}}},
+ {k:'bad',name:'Which point is bad?',make(){
+  if(Math.random()<0.5){const eps=R(10,16,2),C0=R(0.0800,0.1200,4),cs=[0.0625,0.125,0.25,0.5,1].map(f=>f*C0),bi=pk([1,2,3,4]),fac=pk([0.75,0.8,1.2,1.25]),pts=cs.map((c,i)=>[c,nz(eps*c,0.01)*(i===bi?fac:1)]);
+   const ma=fit(pts,true).m,mg=fit(pts.filter((_,i)=>i!==bi),true).m,hi=fac>1,pct=Math.abs(pts[bi][1]/(mg*cs[bi])-1)*100,xe=C0*1.08;
+   const o=LET.slice(0,5).split('');return{figs:[{svg:plot(pts,{x0:0,y0:0,x1:xe,y1:Math.max(...pts.map(p=>p[1]))*1.15,xl:'Concentration (M)',yl:'Absorbance',title:'Beer\'s law standards',line:[[0,0],[xe,ma*xe]],labels:o})}],
+    q:'Five Beer\'s law standards, labeled A–E from lowest to highest concentration. The line is the fit through all five. Which point is bad?',o,a:bi,
+    s:['A calibration line should pass through (0, 0) and every standard should sit on it, because A is directly proportional to c.',`Point ${o[bi]} is ${hi?'above':'below'} the line made by the other four, by about ${fx(pct,0)}%. The others are within about 2%.`,`Likely cause: ${hi?'a dilution mistake that left it too concentrated, or fingerprints or bubbles on the cuvette blocking light':'a dilution mistake that left it too dilute, or too little solution in the cuvette'}.`,`Why it matters: the slope is ${fx(ma,2)} with point ${o[bi]} and ${fx(mg,2)} without it. Every unknown you calculate uses that slope, so drop the point or remake that standard.`]}}
+  const Pr=R(97,101,1),Tr=R(20,24,1),bi=pk([4,5]),jump=R(0.05,0.09,3),pts=[0,20,40,60,80,95].map((t,i)=>[nz(Pr*(t+273.15)/(Tr+273.15),0.002)*(i===bi?1+jump:1),t]);
+  const fa=fit(pts),fg=fit(pts.filter((_,i)=>i!==bi)),Pp=(pts[bi][1]-fg.b)/fg.m,pct=(pts[bi][0]/Pp-1)*100,xs=pts.map(p=>p[0]),xa=Math.min(...xs),xb=Math.max(...xs),o=LET.split('');
+  return{figs:[{svg:plot(pts,{x0:xa-3,x1:xb+3,y0:-10,y1:110,xl:'Pressure (kPa)',yl:'T (°C)',title:'Gas Laws Part B data',line:[[xa,fa.m*xa+fa.b],[xb,fa.m*xb+fa.b]],labels:o})}],
+   q:'Gas Laws Part B: T(°C) vs P(kPa), labeled A–F from coldest to hottest. The line is the fit through all six. Which point is bad?',o,a:bi,
+   s:['At constant volume, P is directly proportional to temperature, so the points should fall on one straight line.',`Point ${o[bi]} (${pts[bi][1]} °C) has a pressure about ${fx(pct,1)}% too high for its temperature, so it sits off to the right of the line the other points make.`,'Likely cause: the reading was taken before the flask matched the bath temperature, or the flask leaked. Points near 100 °C are the usual problem.',`Why it matters: absolute zero (the y-intercept) comes out ${fx(fa.b,1)} °C with point ${o[bi]} and ${fx(fg.b,1)} °C without it. The accepted value is −273.15 °C.`]}}},
+ {k:'curve',name:'Comparing curves (IMF)',make(){
+  if(Math.random()<0.6){let A,B;if(Math.random()<0.25){A=LIQ[4];B=LIQ[3]}else{const fam=pk(['alc','alk']),L=LIQ.filter(l=>l[1]===fam);A=pk(L);do{B=pk(L)}while(B===A)}
+   const strong=(A[1]!==B[1])?(A[1]==='alc'?A:B):(A[3]>B[3]?A:B),weak=strong===A?B:A,T=[5,15,25,35],cur=x=>T.map(t=>[t,nz(VP20[x[0]]*Math.exp(0.052*(t-20)),0.02)]);
+   const blueIsWeak=Math.random()<0.5,blue=blueIsWeak?weak:strong,red=blueIsWeak?strong:weak,askWeak=Math.random()<0.5,target=askWeak?weak:strong;
+   const why=A[1]!==B[1]?`${A[0]} and ${B[0]} have nearly the same molar mass, but only the alcohol (1-butanol) can hydrogen-bond, so its IMF are stronger.`:`Both are ${A[1]==='alc'?'alcohols (both H-bond)':'alkanes (dispersion only)'}; ${strong[0]} has the longer chain (${strong[2]} vs ${weak[2]} g/mol), so its dispersion forces are stronger.`;
+   const o=['Blue circles','Red squares'];return{figs:[{svg:plot(cur(blue),{y0:0,xl:'Temperature (°C)',yl:'Vapor pressure (kPa)',title:'Two vapor pressure curves',s2:cur(red),join:true}),cap:'Blue circles: one liquid · Red squares: the other'}],
+    q:`One curve is ${A[0]} and the other is ${B[0]}. Which curve is ${target[0]}?`,o,a:o.indexOf(target===blue?o[0]:o[1]),
+    s:[why,'Weaker IMF let molecules escape the liquid more easily, so the weaker-IMF liquid has the higher vapor pressure at every temperature: it is the upper curve.',`So ${weak[0]} is the upper curve (${weak===blue?'blue circles':'red squares'}) and ${strong[0]} is the lower one (${strong===blue?'blue circles':'red squares'}).`,'Both curves rise with temperature because more molecules have enough kinetic energy to escape.']}}
+  const pts=[[32.04,16.62],[46.07,7.98],[60.10,4.90],[74.12,2.61]].map(p=>[p[0],+nz(p[1],0.06).toFixed(2)]),c='About 1.5 °C',o=shuf([c,'About 5 °C','About 10 °C','About 20 °C']);
+  return{figs:[{svg:plot(pts,{y0:0,x0:25,x1:98,xl:'Molar mass (g/mol)',yl:'ΔT (°C)',title:'Delta T vs molar mass for alcohols',join:true,labels:['methanol','ethanol','propanol','butanol']})}],
+   q:'ΔT of four alcohols vs molar mass (Exp. 9). 1-Pentanol (88.15 g/mol) was not tested. What ΔT would you predict for it?',o,a:o.indexOf(c),
+   s:['The trend is downward: the heavier the alcohol, the smaller the ΔT.','All four H-bond, so the difference comes from dispersion forces: a longer chain has more electrons and more surface area, so stronger IMF and slower evaporation.','Slower evaporation means less cooling, so a smaller ΔT. 1-Pentanol has an even longer chain than butanol, so its ΔT should be smaller than butanol\'s: about 1.5 °C.']}}},
+ {k:'pred',name:'Predict a value from the trendline',make(){
+  if(Math.random()<0.5){const k=R(950,1300,0),pts=[5.8,7.8,9.8,11.8,13.8,15.8,17.8,19.8].map(x=>[x,1/nz(k/x,0.01)]),f=fit(pts),m=sg(f.m,4),b=sg(f.b,3),V=pk([6.5,8.5,11.0,14.0,17.0,22.0,25.0]),inv=m*V+b,a=1/inv;
+   return{figs:[{svg:plot(pts,{xl:'Volume (mL)',yl:'1/P (1/kPa)',title:'1 over P vs volume',line:[[5.8,m*5.8+b],[19.8,m*19.8+b]],eq:eqTxt(m,b)})}],q:`Gas Laws Part A, plotted as 1/P vs V (volumes include the 0.8 mL correction). Use the trendline to predict the pressure at ${fx(V,1)} mL (kPa).`,a,d:1,u:'kPa',
+    s:['The y-axis is 1/P, so plugging V into the trendline gives 1/P, not P.',`1/P = ${m} × ${fx(V,1)} ${sgn(b)} ${Math.abs(b)} = ${sg(inv,4)} kPa⁻¹.`,`Flip it: P = 1 ÷ ${sg(inv,4)} = ${fx(a,1)} kPa.`,`Check: the slope is about 1/k, so k ≈ 1 ÷ ${m} = ${fx(1/m,0)} kPa·mL and P ≈ k ÷ V = ${fx(1/m/V,1)} kPa. Close. ✓`]}}
+  const B=beerSet(),c=R(B.cs[1],B.C0,4),e=B.m*c,meas=+(e*(1+pk([-1,1])*R(0.02,0.09,3))).toFixed(3),a=Math.abs(meas-e)/e*100;
+  return{figs:[{svg:B.svg}],q:`Use this calibration line (${fx(B.b,2)} cm cuvette). Your sample is ${fx(c,4)} M and its measured absorbance is ${fx(meas,3)}. What is the % error compared with the absorbance the trendline predicts?`,a,d:1,u:'%',
+   s:['The trendline is the "expected" (theoretical) value: plug in the concentration you made.',`Expected A = ${fx(B.m,2)} × ${fx(c,4)} = ${fx(e,3)}.`,`% error = |${fx(meas,3)} − ${fx(e,3)}| ÷ ${fx(e,3)} × 100 = ${fx(a,1)}%.`,'The expected value goes on the bottom. Dividing by the measured value is the classic mistake.']}}}
+];
+const gdsel=document.getElementById('gdsel');gdsel.innerHTML='<option value="mix">Mixed (all graph types)</option>'+GQ.map(g=>`<option value="${g.k}">${g.name}</option>`).join('');
+let gq,gdok=0,gdtot=0,gdlock=false;
+function gdnew(){const g=gdsel.value==='mix'?pk(GQ):GQ.find(x=>x.k===gdsel.value);gq=g.make();gdlock=false;
+ document.getElementById('gdlab').textContent=g.name;const F=document.getElementById('gdfig');F.className='gfig'+(gq.figs.length===1?' one':'');
+ F.innerHTML=gq.figs.map(f=>`<figure>${f.svg}${f.cap?`<figcaption>${f.cap}</figcaption>`:''}</figure>`).join('');
+ document.getElementById('gdq').textContent=gq.q;document.getElementById('gdfb').textContent='';
+ document.getElementById('gdin').innerHTML=gq.o?`<div class="opts" id="gdopts">${gq.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`:`<div class="dbar"><input id="gdans" inputmode="decimal" placeholder="Answer${gq.u?' ('+gq.u+')':''}" autocomplete="off"><button class="big" id="gdcheck">Check</button></div>`;
+ const sol=document.getElementById('gdsol');sol.classList.remove('on');sol.innerHTML=`<b>Worked solution</b><ol>${gq.s.map(x=>`<li>${x}</li>`).join('')}</ol>${gq.o?'':`<p><b>Answer: ${fx(gq.a,gq.d)} ${gq.u}</b></p>`}`;}
+function gdmark(ok){if(gdlock)return;gdlock=true;gdtot++;if(ok)gdok++;document.getElementById('gdscore').textContent=`${gdok} / ${gdtot}`;
+ document.getElementById('gdfb').innerHTML=ok?'<b style="color:var(--ok)">Correct.</b> Read the solution anyway to confirm your reasoning.':'<b style="color:var(--red)">Not quite.</b> Work through the solution below, then try a new one of the same type.';document.getElementById('gdsol').classList.add('on');}
+document.getElementById('gdin').addEventListener('click',e=>{const b=e.target.closest('#gdopts button');if(b&&!gdlock){const i=+b.dataset.i;b.classList.add(i===gq.a?'right':'wrong');document.querySelector(`#gdopts [data-i="${gq.a}"]`).classList.add('right');gdmark(i===gq.a)}
+ if(e.target.id==='gdcheck'){const v=parseFloat((document.getElementById('gdans').value||'').replace(/,/g,'').replace(/−/g,'-'));gdmark(isFinite(v)&&Math.abs(v-gq.a)<=Math.abs(gq.a)*0.015)}});
+document.getElementById('gdin').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gdans')document.getElementById('gdcheck').click()});
+document.getElementById('gdshow').addEventListener('click',()=>document.getElementById('gdsol').classList.add('on'));
+document.getElementById('gdnext').addEventListener('click',gdnew);gdsel.addEventListener('change',gdnew);gdnew();
 function makeExam(){const g=k=>GEN.find(x=>x.k===k).make(),num=(p,k)=>{const r=g(k);return{p,q:r.q,n:r.a,e:r.s.join(' ')+` Answer: ${fx(r.a,r.d)} ${r.u}.`}},mc=(p,k)=>{const r=g(k);return{p,q:r.q,o:r.o,a:r.a,e:r.s.join(' ')}};
  return[Q0[0],num(5,pk(['vol','massdiff','stdev'])),num(5,pk(['density','dil'])),Q0[3],mc(5,'rel'),num(5,pk(['abszero','gay','boyle'])),num(5,pk(['beerc','beereps','beerexp','molarity'])),num(5,'vapor'),mc(5,'vsepr'),mc(5,'imf')]}
 let Q=[];
